@@ -13,7 +13,7 @@ import Customers from './pages/customer_management/Customers';
 import Orders from './pages/order_management/Orders';
 import ProductHistory from './pages/product_management/ProductHistory';
 import InventoryMaintenance from "./pages/inventory_management/InventoryMaintenance.jsx";
-
+import InventoryAudit from "./pages/inventory_management/InventoryAudit";
 
 import StockInForm from './pages/product_management/StockInForm';
 import StockOutForm from './pages/product_management/StockOutForm';
@@ -140,16 +140,7 @@ export default function App() {
 
           <Route path="warranty" element={<Warranty />} />
 
-          <Route
-            path="audit"
-            element={
-              <Placeholder
-                title="Inventory Audit"
-                description="Comprehensive audit trails and reconciliation reports."
-                icon={FileQuestion}
-              />
-            }
-          />
+          <Route path="audit" element={<InventoryAudit />} />
 
           <Route path="reports" element={<Reports />} />
 
