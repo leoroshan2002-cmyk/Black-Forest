@@ -1,10 +1,10 @@
 
-
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "./context/AuthContext";
 import { FileQuestion } from "lucide-react";
 import { getRoleHomePath } from "./utils/access";
+import Notifications from "./pages/Notifications/Notifications";
 
 // Authentication
 import Login from "./pages/auth/Login";
@@ -237,9 +237,6 @@ export default function App() {
           {/* Warranty */}
           <Route path="warranty" element={<Warranty />} />
 
-          {/* Warehouse Management */}
-          {/* Route is declared above as /warehouses */}
-
           {/* Inventory Audit */}
           <Route path="audit" element={<InventoryAudit />} />
           <Route path="audit/list" element={<AuditList />} />
@@ -260,11 +257,8 @@ export default function App() {
           <Route
             path="notifications"
             element={
-              <Placeholder
-                title="Notifications & Alerts"
-                description="Low stock alerts, expirations, and system notifications."
-                icon={FileQuestion}
-              />
+              
+             <Notifications />
             }
           />
 

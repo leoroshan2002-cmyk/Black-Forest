@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 const User = require('../api/models/User');
 const { ensureDefaultRoles } = require('../api/controller/Users/users');
+const dns = require('node:dns');
+
+// Configure DNS for MongoDB SRV lookups.
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const ensureDefaultAdmin = async () => {
   await ensureDefaultRoles();
@@ -57,9 +61,9 @@ const connectDB = async () => {
     console.log(`MongoDB Connected: ${conn.connection.host}`);
     await ensureDefaultAdmin();
   } catch (error) {
-    console.error(`Error: ${error.message}`);
-    process.exit(1);
+    console.error("MongoDB Connection Error:", error.message);
+    throw error;
   }
 };
-
+ 
 module.exports = connectDB;

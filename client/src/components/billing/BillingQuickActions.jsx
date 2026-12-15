@@ -22,6 +22,12 @@ const actions = [
     path: "/products",
   },
   {
+    title: "Stock In",
+    subtitle: "Add received inventory",
+    icon: PlusCircle,
+    path: "/stock-in/new",
+  },
+  {
     title: "Customers",
     subtitle: "Manage customer records",
     icon: UserPlus,
@@ -38,7 +44,7 @@ export default function BillingQuickActions() {
         <Zap size={22} className="text-orange-500" />
         <h3 className="text-lg font-bold text-slate-900">Quick Actions</h3>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {actions.map(({ title, subtitle, icon: Icon, path, primary }) => (
           <button
             key={title}

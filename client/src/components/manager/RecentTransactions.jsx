@@ -1,9 +1,15 @@
 import { FileText, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-const currency = (amount) => `₹ ${Number(amount).toLocaleString("en-IN")}`;
+const currency = (amount) => `₹ ${Number(amount || 0).toLocaleString("en-IN")}`;
+const statusClass = (status) => {
+  if (["Delivered", "Received", "Completed"].includes(status)) return "bg-emerald-100 text-emerald-700";
+  if (["Cancelled"].includes(status)) return "bg-rose-100 text-rose-700";
+  if (["Shipped", "In_Transit", "Partially_Received"].includes(status)) return "bg-blue-100 text-blue-700";
+  return "bg-amber-100 text-amber-700";
+};
 
-export default function RecentTransactions({ transactions = [] }) {
+export default function RecentTransactions({ transactions = [], loading }) {
   const navigate = useNavigate();
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -25,14 +31,14 @@ export default function RecentTransactions({ transactions = [] }) {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {transactions.length ? transactions.map((item) => (
-              <tr key={item.reference} className="hover:bg-slate-50">
-                <td className="whitespace-nowrap px-3 py-2.5 text-slate-700">{item.date}</td>
+              <tr key={`${item.type}-${item.reference}`} className="hover:bg-slate-50">
+                <td className="whitespace-nowrap px-3 py-2.5 text-slate-700">{new Date(item.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</td>
                 <td className="px-3 py-2.5"><span className={`rounded-full px-3 py-1 text-xs font-semibold ${item.type === "Sale" ? "bg-emerald-100 text-emerald-700" : "bg-violet-100 text-violet-700"}`}>{item.type}</span></td>
                 <td className="px-3 py-2.5 font-medium text-slate-700">{item.reference}</td>
                 <td className="px-3 py-2.5 font-semibold text-slate-900">{currency(item.amount)}</td>
-                <td className="px-3 py-2.5"><span className={`rounded-full px-3 py-1 text-xs font-semibold ${item.status === "Completed" ? "bg-emerald-100 text-emerald-700" : item.status === "Received" ? "bg-blue-100 text-blue-700" : "bg-amber-100 text-amber-700"}`}>{item.status}</span></td>
+                <td className="px-3 py-2.5"><span className={`rounded-full px-3 py-1 text-xs font-semibold ${statusClass(item.status)}`}>{item.status.replaceAll("_", " ")}</span></td>
               </tr>
-            )) : <tr><td colSpan="5" className="px-3 py-8 text-center text-sm text-slate-500">No matching transactions found.</td></tr>}
+            )) : <tr><td colSpan="5" className="px-3 py-8 text-center text-sm text-slate-500">{loading ? "Loading transactions..." : "No matching transactions found."}</td></tr>}
           </tbody>
         </table>
       </div>

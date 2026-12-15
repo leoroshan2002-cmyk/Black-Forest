@@ -9,32 +9,13 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-const requests = [
-  {
-    label: "Purchase Order Approval",
-    count: 3,
-    icon: ShoppingCart,
-    color: "text-emerald-600",
-    path: "/purchase-orders",
-  },
-  {
-    label: "Stock Adjustment Approval",
-    count: 2,
-    icon: Layers,
-    color: "text-violet-600",
-    path: "/inventory-maintenance",
-  },
-  {
-    label: "Return Requests",
-    count: 1,
-    icon: RotateCcw,
-    color: "text-amber-600",
-    path: "/customer-return/new",
-  },
-];
-
-export default function ApprovalsRequests() {
+export default function ApprovalsRequests({ approvals, loading }) {
   const navigate = useNavigate();
+  const requests = [
+    { label: "Purchase Order Approval", count: approvals?.purchaseOrders || 0, icon: ShoppingCart, color: "text-emerald-600", path: "/purchase-orders" },
+    { label: "Stock Transfer Approval", count: approvals?.stockTransfers || 0, icon: Layers, color: "text-violet-600", path: "/stock-transfer/new" },
+    { label: "Open Stock Counts", count: approvals?.stockCounts || 0, icon: RotateCcw, color: "text-amber-600", path: "/inventory-maintenance/stock-count" },
+  ];
 
   return (
     <section className="h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -59,7 +40,7 @@ export default function ApprovalsRequests() {
             </span>
 
             <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-600">
-              {count}
+              {loading ? "..." : count}
             </span>
 
             <ChevronRight size={17} className="text-slate-500" />

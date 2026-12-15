@@ -29,6 +29,7 @@ const inputCls =
 export default function AddStock({ onBack, onStockAdded }) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [loadError, setLoadError] = useState("");
   const [warehouses, setWarehouses] = useState([]);
   const [products, setProducts] = useState([]);
   const [showProductDropdown, setShowProductDropdown] = useState(null);
@@ -72,11 +73,23 @@ export default function AddStock({ onBack, onStockAdded }) {
         const warehouseData = warehouseRes.data;
         const productData = productRes.data;
 
-        if (warehouseData.success)
-          setWarehouses(warehouseData.warehouses || []);
-        if (productData.success) setProducts(productData.products || []);
+        if (!warehouseData.success || !productData.success) {
+          throw new Error(
+            warehouseData.message ||
+              productData.message ||
+              "Could not load products and warehouses.",
+          );
+        }
+
+        setWarehouses(warehouseData.warehouses || []);
+        setProducts(productData.products || []);
       } catch (err) {
         console.error("Failed to fetch data:", err);
+        setLoadError(
+          err.response?.data?.message ||
+            err.message ||
+            "Could not load products and warehouses.",
+        );
       } finally {
         setLoading(false);
       }
@@ -194,7 +207,11 @@ export default function AddStock({ onBack, onStockAdded }) {
       }
     } catch (err) {
       console.error("Failed to save stock entry:", err);
-      alert("Failed to save stock entry");
+      alert(
+        err.response?.data?.message ||
+          err.message ||
+          "Failed to save stock entry",
+      );
     } finally {
       setSaving(false);
     }
@@ -222,7 +239,7 @@ export default function AddStock({ onBack, onStockAdded }) {
           </button>
           <button
             onClick={handleSave}
-            disabled={saving}
+            disabled={saving || Boolean(loadError) || !warehouses.length || !products.length}
             className="px-4 py-2 rounded-lg text-white text-[13px] font-semibold shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50"
             style={{
               background: `linear-gradient(135deg, ${ACCENT_2} 0%, ${ACCENT} 100%)`,
@@ -233,6 +250,16 @@ export default function AddStock({ onBack, onStockAdded }) {
           </button>
         </div>
       </div>
+
+      {loadError ? (
+        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          Could not prepare stock entry: {loadError}
+        </div>
+      ) : (!warehouses.length || !products.length) && (
+        <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Add at least one active warehouse and one product before recording stock.
+        </div>
+      )}
 
       {/* Stock Information */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">

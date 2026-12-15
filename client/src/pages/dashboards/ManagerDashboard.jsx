@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Search, CalendarDays, ChevronDown, LayoutDashboard, PlusCircle,
@@ -11,28 +11,52 @@ import TeamPerformance from "../../components/manager/TeamPerformance";
 import RecentTransactions from "../../components/manager/RecentTransactions";
 import ApprovalsRequests from "../../components/manager/ApprovalsRequests";
 import ManagerAlerts from "../../components/manager/ManagerAlerts";
-
-const transactionData = [
-  { date: "09 Dec, 2026", type: "Sale", reference: "BILL-1489", amount: 2450, status: "Completed" },
-  { date: "09 Dec, 2026", type: "Purchase", reference: "PO-1025", amount: 8560, status: "Received" },
-  { date: "08 Dec, 2026", type: "Sale", reference: "BILL-1488", amount: 1200, status: "Completed" },
-  { date: "08 Dec, 2026", type: "Purchase", reference: "PO-1024", amount: 12400, status: "Pending" },
-  { date: "07 Dec, 2026", type: "Sale", reference: "BILL-1487", amount: 3750, status: "Completed" },
-];
+import { dashboardAPI } from "../../api";
 
 export default function ManagerDashboard() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [dateRange, setDateRange] = useState("30");
+  const [dashboardData, setDashboardData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setLoadError("");
+
+    dashboardAPI.getManagerData({ days: dateRange })
+      .then(({ data }) => {
+        if (active) setDashboardData(data.data);
+      })
+      .catch((error) => {
+        if (active) {
+          setDashboardData(null);
+          setLoadError(
+            error.response?.data?.message ||
+              "Could not load manager dashboard data. Please try again.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [dateRange]);
 
   const filteredTransactions = useMemo(() => {
     const query = search.trim().toLowerCase();
-    if (!query) return transactionData;
-    return transactionData.filter((item) =>
+    const transactions = dashboardData?.transactions || [];
+    if (!query) return transactions;
+    return transactions.filter((item) =>
       [item.date, item.type, item.reference, item.status, String(item.amount)]
-        .some((value) => value.toLowerCase().includes(query))
+        .some((value) => String(value).toLowerCase().includes(query))
     );
-  }, [search]);
+  }, [dashboardData, search]);
 
   const managerName = (() => {
     try {
@@ -92,18 +116,24 @@ export default function ManagerDashboard() {
         </div>
       </section>
 
-      <ManagerStatCards />
+      {loadError && (
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          {loadError}
+        </div>
+      )}
+
+      <ManagerStatCards stats={dashboardData?.stats} days={dateRange} loading={loading} />
 
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="xl:col-span-6"><DepartmentPerformance /></div>
-        <div className="xl:col-span-6"><ApprovalsRequests /></div>
+        <div className="xl:col-span-6"><DepartmentPerformance inventoryStatus={dashboardData?.inventoryStatus} loading={loading} /></div>
+        <div className="xl:col-span-6"><ApprovalsRequests approvals={dashboardData?.approvals} loading={loading} /></div>
       </section>
 
-      <RecentTransactions transactions={filteredTransactions} />
+      <RecentTransactions transactions={loading ? [] : filteredTransactions} loading={loading} />
 
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <TeamPerformance managerName={managerName} />
-        <ManagerAlerts />
+        <TeamPerformance managerName={managerName} team={dashboardData?.team} loading={loading} />
+        <ManagerAlerts alerts={dashboardData?.alerts} loading={loading} />
       </section>
 
       <section className="rounded-2xl bg-gradient-to-r from-violet-100 via-purple-50 to-violet-100 p-4">

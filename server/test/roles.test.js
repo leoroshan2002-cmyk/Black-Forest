@@ -22,12 +22,15 @@ test("Manager can oversee operational modules without managing roles", () => {
 });
 
 test("Executive permissions are limited to their assigned modules", () => {
+  assert.ok(actionsFor("Inventory Executive", "Product Management").includes("Create"));
   assert.ok(actionsFor("Inventory Executive", "Stock Management").includes("Create"));
   assert.ok(actionsFor("Inventory Executive", "Purchase Orders").includes("View"));
   assert.ok(!actionsFor("Inventory Executive", "Stock Management").includes("Delete"));
-  assert.deepEqual(actionsFor("Billing Executive", "Stock Management"), []);
   assert.ok(actionsFor("Billing Executive", "Product Management").includes("View"));
   assert.ok(!actionsFor("Billing Executive", "Product Management").includes("Create"));
+  assert.ok(actionsFor("Billing Executive", "Stock Management").includes("View"));
+  assert.ok(actionsFor("Billing Executive", "Stock Management").includes("Create"));
+  assert.ok(!actionsFor("Billing Executive", "Stock Management").includes("Delete"));
   assert.ok(actionsFor("Billing Executive", "Customer & Order Management").includes("Create"));
   assert.ok(actionsFor("Purchase Executive", "Purchase Orders").includes("Approve"));
   assert.deepEqual(actionsFor("Other Employee", "Product Management"), []);

@@ -192,7 +192,11 @@ galleryImages: form.galleryImages || [],
     onBack();
 
   } catch (err) {
-    setError(err.message);
+    setError(
+      err.response?.data?.message ||
+        err.message ||
+        "Could not create the product.",
+    );
   } finally {
     setLoading(false);
   }

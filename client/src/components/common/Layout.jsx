@@ -196,6 +196,14 @@ const navItems = [
             path: "/inventory-maintenance?tab=stock-count",
             label: "Stock Count",
           },
+          {
+            path: "/inventory-maintenance?tab=adjustments",
+            label: "Adjustments",
+          },
+          {
+            path: "/inventory-maintenance?tab=adjustment-history",
+            label: "Adjustment History",
+          },
         ],
       },
       {

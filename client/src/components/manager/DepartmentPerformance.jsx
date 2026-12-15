@@ -1,13 +1,12 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { Boxes } from "lucide-react";
 
-const data = [
-  { name: "In Stock", value: 1048, color: "#16a34a" },
-  { name: "Low Stock", value: 230, color: "#fbbf24" },
-  { name: "Out of Stock", value: 150, color: "#f05262" },
-];
-
-export default function DepartmentPerformance() {
+export default function DepartmentPerformance({ inventoryStatus, loading }) {
+  const data = [
+    { name: "In Stock", value: inventoryStatus?.inStock || 0, color: "#16a34a" },
+    { name: "Low Stock", value: inventoryStatus?.lowStock || 0, color: "#fbbf24" },
+    { name: "Out of Stock", value: inventoryStatus?.outOfStock || 0, color: "#f05262" },
+  ];
   const total = data.reduce((sum, item) => sum + item.value, 0);
   return (
     <section className="h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -26,8 +25,8 @@ export default function DepartmentPerformance() {
             </PieChart>
           </ResponsiveContainer>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-2xl font-extrabold text-slate-900">{total.toLocaleString("en-IN")}</span>
-            <span className="text-[11px] text-slate-500">Total Items</span>
+            <span className="text-2xl font-extrabold text-slate-900">{loading ? "..." : total.toLocaleString("en-IN")}</span>
+            <span className="text-[11px] text-slate-500">Total Products</span>
           </div>
         </div>
         <div className="space-y-4">
@@ -38,8 +37,10 @@ export default function DepartmentPerformance() {
                 <span className="text-sm text-slate-600">{item.name}</span>
               </div>
               <div className="text-right">
-                <span className="text-sm font-bold text-slate-900">{item.value.toLocaleString("en-IN")}</span>
-                <span className="ml-1 text-xs text-slate-500">({(item.value / total * 100).toFixed(1)}%)</span>
+                <span className="text-sm font-bold text-slate-900">{loading ? "..." : item.value.toLocaleString("en-IN")}</span>
+                <span className="ml-1 text-xs text-slate-500">
+                  ({total ? (item.value / total * 100).toFixed(1) : "0.0"}%)
+                </span>
               </div>
             </div>
           ))}

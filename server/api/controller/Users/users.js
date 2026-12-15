@@ -16,13 +16,13 @@ const defaultRoles = [
   ["Accountant", "View financial reports, invoices and transaction summaries."],
   ["Viewer", "Read-only access to permitted inventory information."],
   ["Billing Executive", "Create and update customer orders and billing records."],
-  ["Inventory Executive", "Monitor stock, inventory maintenance, and inventory reports."],
+  ["Inventory Executive", "Manage products, stock, inventory maintenance, and inventory reports."],
   ["Other Employee", "Access the employee dashboard only."],
   ["Admin", "Administrator access for existing accounts."],
   ["Manager", "Oversee operational modules across inventory, billing, and purchasing."],
   ["Staff", "Standard staff access for existing accounts."],
 ];
-const permissionsVersion = 3;
+const permissionsVersion = 5;
 const modules = [
   "Dashboard", "Product Management", "Stock Management", "Purchase Orders",
   "Vendors & Procurement", "Inventory Maintenance", "Inventory Audit",
@@ -46,11 +46,12 @@ const permissionsForRole = (roleName) => {
     "Billing Executive": {
       "Dashboard": ["View"],
       "Product Management": ["View"],
+      "Stock Management": ["View", "Create"],
       "Customer & Order Management": ["View", "Create", "Edit"],
     },
     "Inventory Executive": {
       "Dashboard": ["View"],
-      "Product Management": ["View"],
+      "Product Management": ["View", "Create"],
       "Stock Management": ["View", "Create", "Edit"],
       "Purchase Orders": ["View"],
       "Inventory Maintenance": ["View", "Create", "Edit"],
