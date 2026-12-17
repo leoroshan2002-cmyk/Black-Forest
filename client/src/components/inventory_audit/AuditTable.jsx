@@ -3,7 +3,6 @@ import React from "react";
 import {
   Eye,
   ClipboardList,
-  ShieldCheck,
   ChevronLeft,
   ChevronRight,
   ArrowUpRight,
@@ -80,7 +79,7 @@ const AuditTable = ({
               <th className="px-5 py-3.5">Warehouse</th>
               <th className="px-5 py-3.5">Audit Date</th>
               <th className="px-5 py-3.5">Audited By</th>
-              <th className="px-5 py-3.5">Discrepancy</th>
+              <th className="px-5 py-3.5">Variance</th>
               <th className="px-5 py-3.5">Status</th>
               <th className="px-5 py-3.5 text-center">Actions</th>
             </tr>
@@ -160,24 +159,6 @@ const AuditTable = ({
                           className="rounded-md p-2 text-slate-500 hover:bg-blue-50 hover:text-[#1e5fa5]"
                         >
                           <Eye size={17} />
-                        </button>
-
-                        <button
-                          type="button"
-                          title="Reconciliation"
-                          onClick={() => onViewReconciliation?.(audit)}
-                          className="rounded-md p-2 text-slate-500 hover:bg-blue-50 hover:text-[#1e5fa5]"
-                        >
-                          <ClipboardList size={17} />
-                        </button>
-
-                        <button
-                          type="button"
-                          title="Approval"
-                          onClick={() => onViewApproval?.(audit)}
-                          className="rounded-md p-2 text-slate-500 hover:bg-blue-50 hover:text-[#1e5fa5]"
-                        >
-                          <ShieldCheck size={17} />
                         </button>
                       </div>
                     </td>

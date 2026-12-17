@@ -22,7 +22,7 @@ const defaultRoles = [
   ["Manager", "Oversee operational modules across inventory, billing, and purchasing."],
   ["Staff", "Standard staff access for existing accounts."],
 ];
-const permissionsVersion = 5;
+const permissionsVersion = 6;
 const modules = [
   "Dashboard", "Product Management", "Stock Management", "Purchase Orders",
   "Vendors & Procurement", "Inventory Maintenance", "Inventory Audit",
@@ -55,7 +55,7 @@ const permissionsForRole = (roleName) => {
       "Stock Management": ["View", "Create", "Edit"],
       "Purchase Orders": ["View"],
       "Inventory Maintenance": ["View", "Create", "Edit"],
-      "Inventory Audit": ["View"],
+      "Inventory Audit": ["View", "Create", "Edit"],
       "Reports & Analytics": ["View"],
     },
     "Purchase Executive": {

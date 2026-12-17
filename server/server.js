@@ -70,6 +70,14 @@ app.use(
   require("./api/routes/InventoryMaintenance/inventoryMaintenance")
 
 );
+
+app.use(
+
+  "/api/inventory-audit",
+
+  require("./api/routes/InventoryAudit/inventoryAudit")
+
+);
  
 app.use(
 

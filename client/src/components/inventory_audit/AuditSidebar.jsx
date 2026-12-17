@@ -5,10 +5,7 @@ import {
   LayoutDashboard,
   ClipboardList,
   PlusCircle,
-  Scale,
   ShieldCheck,
-  FileBarChart,
-  Settings,
 } from "lucide-react";
 
 const AuditSidebar = () => {
@@ -28,26 +25,6 @@ const AuditSidebar = () => {
       label: "Create Audit",
       path: "/audit/create",
       icon: PlusCircle,
-    },
-    {
-      label: "Reconciliation",
-      path: "/audit/reconciliation",
-      icon: Scale,
-    },
-    {
-      label: "Audit Approval",
-      path: "/audit/approval",
-      icon: ShieldCheck,
-    },
-    {
-      label: "Audit Reports",
-      path: "/audit/reports",
-      icon: FileBarChart,
-    },
-    {
-      label: "Audit Settings",
-      path: "/audit/settings",
-      icon: Settings,
     },
   ];
 
@@ -111,7 +88,7 @@ const AuditSidebar = () => {
         </div>
 
         <p className="mt-2 text-xs leading-5 text-slate-600">
-          Stock adjustments require authorized approval after reconciliation.
+          Completing an audit reconciles warehouse stock and records any variance in stock history.
         </p>
       </div>
     </aside>

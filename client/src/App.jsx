@@ -66,10 +66,6 @@ import InventoryAudit from "./pages/inventory_audit/InventoryAudit";
 import AuditList from "./pages/inventory_audit/AuditList";
 import CreateAudit from "./pages/inventory_audit/CreateAudit";
 import AuditDetails from "./pages/inventory_audit/AuditDetails";
-import AuditReconciliation from "./pages/inventory_audit/AuditReconciliation";
-import AuditApproval from "./pages/inventory_audit/AuditApproval";
-import AuditReports from "./pages/inventory_audit/AuditReports";
-import AuditSettings from "./pages/inventory_audit/AuditSettings";
 
 // Reports and User Management
 import Reports from "./pages/reports/Reports";
@@ -241,13 +237,10 @@ export default function App() {
           <Route path="audit" element={<InventoryAudit />} />
           <Route path="audit/list" element={<AuditList />} />
           <Route path="audit/create" element={<CreateAudit />} />
-          <Route
-            path="audit/reconciliation"
-            element={<AuditReconciliation />}
-          />
-          <Route path="audit/approval" element={<AuditApproval />} />
-          <Route path="audit/reports" element={<AuditReports />} />
-          <Route path="audit/settings" element={<AuditSettings />} />
+          <Route path="audit/reconciliation" element={<Navigate to="/audit" replace />} />
+          <Route path="audit/approval" element={<Navigate to="/audit" replace />} />
+          <Route path="audit/reports" element={<Navigate to="/audit" replace />} />
+          <Route path="audit/settings" element={<Navigate to="/audit" replace />} />
           <Route path="audit/:id" element={<AuditDetails />} />
 
           {/* Reports */}

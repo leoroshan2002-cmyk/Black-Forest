@@ -192,8 +192,38 @@ const getCounts = async (req, res) => {
     const query = {};
     if (req.query.type === "stock-count") query.type = "Stock Count";
     if (req.query.type === "cycle-count") query.type = "Cycle Count";
+    if (["Pending", "In Progress", "Completed"].includes(req.query.status)) {
+      query.status = req.query.status;
+    }
+    if (mongoose.isValidObjectId(req.query.warehouse)) {
+      query.warehouse = req.query.warehouse;
+    }
+    if (req.query.startDate || req.query.endDate) {
+      query.countDate = {};
+      if (req.query.startDate) query.countDate.$gte = new Date(req.query.startDate);
+      if (req.query.endDate) {
+        const endDate = new Date(req.query.endDate);
+        endDate.setHours(23, 59, 59, 999);
+        query.countDate.$lte = endDate;
+      }
+    }
     const counts = await populateCount(InventoryCount.find(query).sort({ createdAt: -1 }));
     res.json({ success: true, counts });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+const getCount = async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: "Invalid count ID." });
+    }
+    const count = await populateCount(InventoryCount.findById(req.params.id));
+    if (!count) {
+      return res.status(404).json({ success: false, message: "Count not found" });
+    }
+    res.json({ success: true, count });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -272,6 +302,9 @@ const createCount = async (req, res) => {
 
 const updateCount = async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: "Invalid count ID." });
+    }
     const count = await InventoryCount.findById(req.params.id);
     if (!count) {
       return res.status(404).json({ success: false, message: "Count not found" });
@@ -311,8 +344,17 @@ const updateCount = async (req, res) => {
     }
 
     if (status === "Completed") {
+      const products = await Product.find({
+        _id: { $in: count.items.map((item) => item.product) },
+      }).select("_id purchasePrice cost");
+      if (products.length !== count.items.length) {
+        return res.status(404).json({ success: false, message: "A product in this count no longer exists." });
+      }
+      const productsById = new Map(products.map((product) => [String(product._id), product]));
+
       for (const item of count.items) {
         const countedQuantity = submittedByProduct.get(String(item.product));
+        const product = productsById.get(String(item.product));
         const warehouseStock = await WarehouseStock.findOne({
           product: item.product,
           warehouse: count.warehouse,
@@ -335,10 +377,6 @@ const updateCount = async (req, res) => {
           { $match: { product: item.product } },
           { $group: { _id: null, quantity: { $sum: "$quantity" } } },
         ]);
-        const product = await Product.findById(item.product);
-        if (!product) {
-          return res.status(404).json({ success: false, message: "A product in this count no longer exists." });
-        }
         const newStock = totals[0]?.quantity || 0;
         const previousStock = newStock - quantityChange;
         product.currentStock = newStock;
@@ -402,6 +440,7 @@ module.exports = {
   getAdjustments,
   createAdjustment,
   getCounts,
+  getCount,
   createCount,
   updateCount,
   deleteCount,

@@ -19,6 +19,7 @@ const AuditFilters = ({
   setStartDate,
   endDate = "",
   setEndDate,
+  warehouses = [],
   onClearFilters,
 }) => {
   const inputClass =
@@ -76,9 +77,9 @@ const AuditFilters = ({
           className={inputClass}
         >
           <option value="All">All Warehouses</option>
-          <option value="Main Warehouse">Main Warehouse</option>
-          <option value="Branch Warehouse">Branch Warehouse</option>
-          <option value="Cold Storage">Cold Storage</option>
+          {warehouses.map((warehouse) => (
+            <option key={warehouse} value={warehouse}>{warehouse}</option>
+          ))}
         </select>
 
         {/* Status */}
@@ -90,11 +91,7 @@ const AuditFilters = ({
           <option value="All">All Status</option>
           <option value="Completed">Completed</option>
           <option value="In Progress">In Progress</option>
-          <option value="Discrepancy">Discrepancy</option>
           <option value="Pending">Pending</option>
-          <option value="Draft">Draft</option>
-          <option value="Approved">Approved</option>
-          <option value="Rejected">Rejected</option>
         </select>
 
         {/* Audit Type */}
@@ -104,9 +101,8 @@ const AuditFilters = ({
           className={inputClass}
         >
           <option value="All">All Audit Types</option>
-          <option value="Full Audit">Full Audit</option>
+          <option value="Stock Count">Stock Count</option>
           <option value="Cycle Count">Cycle Count</option>
-          <option value="Spot Audit">Spot Audit</option>
         </select>
 
         {/* Start Date */}

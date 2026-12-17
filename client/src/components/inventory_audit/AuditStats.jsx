@@ -12,7 +12,7 @@ const AuditStats = ({ audits = [] }) => {
     {
       title: "Total Audits",
       value: audits.length,
-      description: "All audit records",
+      description: "Saved audit counts",
       icon: ClipboardList,
       color: "blue",
     },
@@ -32,8 +32,10 @@ const AuditStats = ({ audits = [] }) => {
     },
     {
       title: "Discrepancies",
-      value: audits.filter(a => a.status === "Discrepancy").length,
-      description: "Require attention",
+      value: audits.filter(
+        (audit) => audit.status === "Completed" && Number(audit.discrepancy) !== 0,
+      ).length,
+      description: "Completed counts with variance",
       icon: AlertTriangle,
       color: "red",
     },

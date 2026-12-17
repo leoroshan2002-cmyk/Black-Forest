@@ -129,6 +129,14 @@ export const inventoryMaintenanceAPI = {
   deleteCount: (id) => api.delete(`/inventory-maintenance/counts/${id}`),
 };
 
+export const inventoryAuditAPI = {
+  getCounts: (params) => api.get('/inventory-audit/counts', { params }),
+  getCount: (id) => api.get(`/inventory-audit/counts/${id}`),
+  createCount: (data) => api.post('/inventory-audit/counts', data),
+  updateCount: (id, data) => api.put(`/inventory-audit/counts/${id}`, data),
+  deleteCount: (id) => api.delete(`/inventory-audit/counts/${id}`),
+};
+
 export const stockTransferAPI = {
   getAll: (params) => api.get('/stock-transfers', { params }),
   getById: (id) => api.get(`/stock-transfers/${id}`),

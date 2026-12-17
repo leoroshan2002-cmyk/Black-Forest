@@ -25,6 +25,8 @@ test("Executive permissions are limited to their assigned modules", () => {
   assert.ok(actionsFor("Inventory Executive", "Product Management").includes("Create"));
   assert.ok(actionsFor("Inventory Executive", "Stock Management").includes("Create"));
   assert.ok(actionsFor("Inventory Executive", "Purchase Orders").includes("View"));
+  assert.ok(actionsFor("Inventory Executive", "Inventory Audit").includes("Create"));
+  assert.ok(actionsFor("Inventory Executive", "Inventory Audit").includes("Edit"));
   assert.ok(!actionsFor("Inventory Executive", "Stock Management").includes("Delete"));
   assert.ok(actionsFor("Billing Executive", "Product Management").includes("View"));
   assert.ok(!actionsFor("Billing Executive", "Product Management").includes("Create"));
