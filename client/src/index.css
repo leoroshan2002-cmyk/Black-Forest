@@ -16,6 +16,43 @@ html, body, #root {
 body {
   background-color: #fff8f4;
   color: #1c1917;
+  overflow-x: hidden;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  html, body, #root {
+    min-width: 320px;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  main {
+    overscroll-behavior-y: contain;
+  }
+
+  main [class*="grid-cols-"] {
+    min-width: 0;
+  }
+
+  .fixed.inset-0 {
+    padding: 0.75rem;
+  }
+
+  .fixed.inset-0 > div {
+    width: 100%;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
 }
 
 @layer components {

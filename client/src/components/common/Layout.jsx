@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, useLocation, Link, useNavigate, Navigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -313,6 +313,11 @@ function LayoutContent() {
         );
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.search]);
 
   const displayName = user?.name?.trim() || "User";
 
@@ -379,7 +384,9 @@ function LayoutContent() {
       <motion.aside
         animate={{ width: sidebarWidth }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="flex-shrink-0 flex flex-col h-full z-20 overflow-hidden"
+        className={`fixed inset-y-0 left-0 z-40 flex h-full flex-col overflow-hidden transition-transform duration-300 md:relative md:z-20 md:translate-x-0 ${
+          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
         style={{
           background:
             "linear-gradient(180deg, #351507 0%, #54200b 60%, #351507 100%)",
@@ -750,13 +757,28 @@ function LayoutContent() {
         )}
       </motion.aside>
 
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-slate-950/40 backdrop-blur-[1px] md:hidden"
+        />
+      )}
+
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden min-w-0">
         {/* Header */}
         <header className="min-h-[76px] flex items-center gap-3 border-b border-bakery-border bg-bakery-cream px-4 z-10 md:px-6">
           <button
-            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="rounded-lg p-2 text-bakery-burgundy transition-colors hover:bg-bakery-peach"
+            onClick={() => {
+              if (window.matchMedia("(max-width: 767px)").matches) {
+                setMobileMenuOpen((open) => !open);
+              } else {
+                setSidebarCollapsed((collapsed) => !collapsed);
+              }
+            }}
+            className="shrink-0 rounded-lg p-2 text-bakery-burgundy transition-colors hover:bg-bakery-peach"
           >
             <Menu size={20} className="text-bakery-burgundy" />
           </button>
@@ -769,7 +791,7 @@ function LayoutContent() {
                 <span className="h-[3px] w-8 rounded-full bg-bakery-cocoa" />
               </div>
               <div className="min-w-0">
-                <h1 className="whitespace-nowrap text-[20px] font-extrabold tracking-tight text-bakery-burgundy md:text-[26px]">
+                <h1 className="truncate text-[16px] font-extrabold tracking-tight text-bakery-burgundy sm:text-[20px] md:text-[26px]">
                   Stock Out (Sales)
                 </h1>
                 <p className="hidden text-[12px] font-medium text-stone-700 sm:block">
@@ -807,7 +829,7 @@ function LayoutContent() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
                   transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="text-[20px] font-extrabold text-slate-900 tracking-tight"
+                  className="truncate text-[17px] font-extrabold tracking-tight text-slate-900 sm:text-[20px]"
                 >
                   {meta.title}
                 </motion.h1>
@@ -820,7 +842,7 @@ function LayoutContent() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ delay: 0.1, duration: 0.3 }}
-                  className="text-[13px] text-slate-500 -mt-0.5 font-medium"
+                  className="hidden truncate text-[13px] font-medium text-slate-500 sm:block"
                 >
                   {meta.subtitle}
                 </motion.p>
@@ -856,7 +878,7 @@ function LayoutContent() {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-y-auto px-3 py-3 md:px-5">
+        <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3 md:px-5">
           <img
             src="/black-forest-cake-decoration.png"
             alt=""
