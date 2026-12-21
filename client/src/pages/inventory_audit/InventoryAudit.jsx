@@ -35,7 +35,7 @@ const InventoryAudit = () => {
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <ClipboardList size={23} className="text-[#1e5fa5]" />
+            <ClipboardList size={23} className="text-[#8f3908]" />
             <h1 className="text-xl font-bold text-slate-800">Inventory Audit</h1>
           </div>
           <p className="mt-1 text-sm text-slate-500">
@@ -45,7 +45,7 @@ const InventoryAudit = () => {
         <button
           type="button"
           onClick={() => navigate("/audit/create")}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1e5fa5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#174b85]"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8f3908] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#174b85]"
         >
           <Plus size={17} />
           Create Count
@@ -67,7 +67,7 @@ const InventoryAudit = () => {
         <h2 className="font-bold text-slate-800">Audit workflow</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <div className="flex gap-3">
-            <ClipboardList size={20} className="mt-0.5 shrink-0 text-[#1e5fa5]" />
+            <ClipboardList size={20} className="mt-0.5 shrink-0 text-[#8f3908]" />
             <div>
               <p className="text-sm font-semibold text-slate-800">1. Create a count</p>
               <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -76,7 +76,7 @@ const InventoryAudit = () => {
             </div>
           </div>
           <div className="flex gap-3">
-            <ScanLine size={20} className="mt-0.5 shrink-0 text-[#1e5fa5]" />
+            <ScanLine size={20} className="mt-0.5 shrink-0 text-[#8f3908]" />
             <div>
               <p className="text-sm font-semibold text-slate-800">2. Enter physical quantities</p>
               <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -85,7 +85,7 @@ const InventoryAudit = () => {
             </div>
           </div>
           <div className="flex gap-3">
-            <PackageCheck size={20} className="mt-0.5 shrink-0 text-[#1e5fa5]" />
+            <PackageCheck size={20} className="mt-0.5 shrink-0 text-[#8f3908]" />
             <div>
               <p className="text-sm font-semibold text-slate-800">3. Complete and reconcile</p>
               <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -102,7 +102,7 @@ const InventoryAudit = () => {
           <button
             type="button"
             onClick={() => navigate("/audit/list")}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e5fa5] hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#8f3908] hover:underline"
           >
             View all <ArrowRight size={15} />
           </button>

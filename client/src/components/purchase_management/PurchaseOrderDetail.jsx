@@ -52,7 +52,7 @@ export default function PurchaseOrderDetail({ order, onBack }) {
           >
             {order.status ? order.status.charAt(0).toUpperCase() + order.status.slice(1) : "Pending"}
           </span>
-          <button className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-2">
+          <button className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-2">
             <Printer size={14} />
             Print PO
           </button>
@@ -371,7 +371,7 @@ export default function PurchaseOrderDetail({ order, onBack }) {
             </div>
             <div className="border-t border-slate-200 pt-3 flex justify-between">
               <span className="text-[13px] font-bold text-slate-900">Grand Total</span>
-              <span className="text-[13px] font-bold text-[#1e5fa5]">
+              <span className="text-[13px] font-bold text-[#8f3908]">
                 ₹{(order.totalAmount || 0).toLocaleString("en-IN")}
               </span>
             </div>

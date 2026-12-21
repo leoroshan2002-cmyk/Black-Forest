@@ -23,13 +23,13 @@ const AuditFilters = ({
   onClearFilters,
 }) => {
   const inputClass =
-    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#1e5fa5] focus:ring-2 focus:ring-blue-100";
+    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#8f3908] focus:ring-2 focus:ring-blue-100";
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-[#1e5fa5]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-[#8f3908]">
             <Filter size={19} />
           </div>
 
@@ -46,7 +46,7 @@ const AuditFilters = ({
         <button
           type="button"
           onClick={onClearFilters}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-[#1e5fa5] hover:bg-blue-50 hover:text-[#1e5fa5]"
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-[#8f3908] hover:bg-blue-50 hover:text-[#8f3908]"
         >
           <RotateCcw size={14} />
           Clear Filters

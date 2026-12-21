@@ -136,7 +136,7 @@ export default function AddProductModal({ isOpen, onClose, onAdd }) {
                   whileHover={{ scale: 1.03, boxShadow: '0 10px 25px -10px rgba(10,37,64,0.5)' }}
                   whileTap={{ scale: 0.97 }}
                   className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-white font-semibold shadow-md"
-                  style={{ background: 'linear-gradient(135deg, #0a57c4 0%, #1e5fa5 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, #54200b 0%, #8f3908 100%)' }}
                 >
                   <span className="text-lg leading-none">+</span>
                   Add product to dashboard
@@ -150,7 +150,7 @@ export default function AddProductModal({ isOpen, onClose, onAdd }) {
   );
 }
 
-const inputCls = 'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[14px] font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 focus:bg-white transition-all';
+const inputCls = 'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[14px] font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 focus:bg-white transition-all';
 
 function Field({ label, required, children }) {
   return (

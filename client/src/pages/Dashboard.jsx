@@ -1,376 +1,652 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
-  Package, PackageCheck, AlertTriangle, XCircle, Boxes,
-  Clock, Truck, Wallet, TrendingUp, ChevronDown, Eye
-} from 'lucide-react';
-import {
-  ResponsiveContainer, PieChart, Pie, Cell,
-  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip
-} from 'recharts';
-import { dashboardAPI } from '../api';
+  AlertTriangle,
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  Boxes,
+  CalendarDays,
+  CakeSlice,
+  Clock3,
+  Crown,
+  Package,
+  RefreshCw,
+  Soup,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import { inventoryExecutiveApi } from "../api/inventoryExecutiveApi";
+import { productAPI, stockHistoryAPI } from "../api";
+import CakeImage from "../components/common/CakeImage";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.06, delayChildren: 0.05 } }
-};
-const itemVariants = {
-  hidden: { y: 18, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 0.45, ease: 'easeOut' } }
-};
+const colors = ["#9a430e", "#e99555", "#f7c28f", "#ffdf9a"];
 
-const StatCard = ({ icon: Icon, label, value, change, delay = 0, border = 'border-blue-500' }) => (
-  <motion.div
-    variants={itemVariants}
-    whileHover={{ y: -3, boxShadow: '0 12px 24px -8px rgba(10, 37, 64, 0.12)' }}
-    transition={{ delay }}
-    className="relative bg-white rounded-xl border border-slate-200/80 p-4 shadow-[0_1px_4px_rgba(10,37,64,0.04)] overflow-hidden group"
-  >
-    <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${border.replace('border-', 'from-').replace('500', '400')} to-transparent`} />
-    <div className="flex items-start justify-between">
-      <div>
-        <p className="text-[11px] font-semibold text-slate-500 tracking-wide uppercase">{label}</p>
-        <motion.p
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: delay + 0.2, duration: 0.5, ease: 'easeOut' }}
-          className="mt-1.5 text-[22px] font-extrabold text-[#1e5fa5] tracking-tight leading-none"
-        >
-          {typeof value === 'number' ? value.toLocaleString() : value}
-        </motion.p>
-      </div>
-      <motion.div
-        whileHover={{ scale: 1.08, rotate: 5 }}
-        whileTap={{ scale: 0.95 }}
-        className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200/70 flex items-center justify-center text-slate-500 group-hover:bg-gradient-to-br group-hover:from-[#0a57c4]/10 group-hover:to-[#1e5fa5]/15 group-hover:text-[#1e5fa5] group-hover:border-[#1e5fa5]/20 transition-all duration-300"
-      >
-        <Icon size={16} strokeWidth={2} />
-      </motion.div>
-    </div>
-    {change && (
-      <motion.div
-        initial={{ opacity: 0, x: -10 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: delay + 0.3, duration: 0.4 }}
-        className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold border border-emerald-100"
-      >
-        <span>↑</span> {change}
-      </motion.div>
-    )}
-  </motion.div>
-);
+const numberFormat = (value) => Number(value || 0).toLocaleString("en-IN");
+const currencyFormat = (value) => `₹${numberFormat(value)}`;
+const stockOf = (product) => Number(product?.currentStock ?? product?.stock ?? 0);
+const reorderOf = (product) =>
+  Number(product?.reorderLevel ?? product?.minStock ?? 0);
 
-const PIE_COLORS = ['#dc2626', '#10b981', '#1e5fa5', '#8b5cf6', '#f97316'];
-
-export default function Dashboard() {
-  const [loading, setLoading] = useState(true);
-  const [stats, setStats] = useState(null);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
-  const fetchDashboardData = async () => {
-    try {
-      setLoading(true);
-      const { data } = await dashboardAPI.getStats();
-      if (data.success) {
-        setStats(data.stats);
-      }
-    } catch (err) {
-      console.error("Failed to fetch dashboard data:", err);
-      setError("Failed to load dashboard data");
-      // Fallback to default values
-      setStats({
-        totalProducts: 0,
-        totalCustomers: 0,
-        totalSuppliers: 0,
-        totalOrders: 0,
-        lowStockProducts: 0,
-        outOfStock: 0,
-        revenue: 0,
-        avgOrderValue: 0
-      });
-    } finally {
-      setLoading(false);
-    }
+const getCategoryGroups = (categories = [], totalProducts = 0) => {
+  const groups = {
+    "Finished Products": 0,
+    "Raw Materials": 0,
+    "Packaging Materials": 0,
+    Others: 0,
   };
 
-  if (loading) return <div className="flex items-center justify-center h-full py-32"><div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1e5fa5] border-t-transparent" /></div>;
+  categories.forEach((category) => {
+    const name = String(category._id || category.name || "").toLowerCase();
+    const count = Number(category.productCount || 0);
 
-  // Prepare chart data from API or use defaults
-  const chartData = [
-    { name: 'Electronics', value: 30 },
-    { name: 'Furniture', value: 45 },
-    { name: 'Accessories', value: 50 },
-    { name: 'Hardwares', value: 48 },
-    { name: 'Others', value: 20 },
-  ];
+    if (name.includes("raw") || name.includes("ingredient")) {
+      groups["Raw Materials"] += count;
+    } else if (name.includes("pack")) {
+      groups["Packaging Materials"] += count;
+    } else if (name.includes("other")) {
+      groups.Others += count;
+    } else {
+      groups["Finished Products"] += count;
+    }
+  });
 
-  const monthlyData = [
-    { month: 'Jan', value: 40 },
-    { month: 'Feb', value: 45 },
-    { month: 'Mar', value: 52 },
-    { month: 'Apr', value: 47 },
-    { month: 'May', value: 55 },
-    { month: 'Jun', value: 61 },
-    { month: 'Jul', value: 67 },
-    { month: 'Aug', value: 72 },
-    { month: 'Sep', value: 78 },
-    { month: 'Oct', value: 82 },
-    { month: 'Nov', value: 81 },
-    { month: 'Dec', value: 90 },
-  ];
+  if (categories.length === 0 && totalProducts > 0) {
+    groups["Finished Products"] = totalProducts;
+  }
 
-  const lowStock = [
-    { name: 'LAPTOPS', category: 'Electronics', stock: 2, status: 'Critical' },
-    { name: 'HEAD PHONES', category: 'Electronics', stock: 30, status: 'Low' },
-    { name: 'SMART PHONES', category: 'Electronics', stock: 20, status: 'Low' },
-    { name: 'DESK LAMP', category: 'Electronics', stock: 10, status: 'Critical' },
-    { name: 'KEYBOARD', category: 'Electronics', stock: 2, status: 'Critical' },
-  ];
+  return Object.entries(groups).map(([name, value]) => ({ name, value }));
+};
+
+const cakeTypeFor = (name = "") => {
+  const normalized = name.toLowerCase();
+  if (normalized.includes("red velvet")) return "red-velvet";
+  if (normalized.includes("white forest")) return "white-forest";
+  if (normalized.includes("truffle")) return "chocolate-truffle";
+  if (normalized.includes("fruit")) return "fruit-cake";
+  return "black-forest";
+};
+
+function ProductArtwork({ product, className = "" }) {
+  const name = String(product?.name || "").toLowerCase();
+
+  if (product?.imageUrl) {
+    return (
+      <img
+        src={product.imageUrl}
+        alt=""
+        className={`h-full w-full object-contain ${className}`}
+      />
+    );
+  }
+
+  if (name.includes("cake") || name.includes("forest") || name.includes("velvet")) {
+    return (
+      <CakeImage
+        productId={cakeTypeFor(product.name)}
+        className={`h-full w-full ${className}`}
+      />
+    );
+  }
+
+  const emoji = name.includes("cream")
+    ? "🥣"
+    : name.includes("butter")
+      ? "🧈"
+      : name.includes("strawberry") || name.includes("fruit")
+        ? "🍓"
+        : name.includes("chocolate")
+          ? "🍫"
+          : name.includes("box") || name.includes("pack")
+            ? "📦"
+            : "🥣";
 
   return (
-    <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4">
-      {/* Stat Cards Row 1 */}
-      <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard icon={Package} label="Total Products" value={stats?.totalProducts || 0} change="8.4%" delay={0.00} border="border-blue-500" />
-        <StatCard icon={PackageCheck} label="Total Customers" value={stats?.totalCustomers || 0} delay={0.05} border="border-blue-500" />
-        <StatCard icon={AlertTriangle} label="Low Stock Items" value={stats?.lowStockProducts || 0} change="8.4%" delay={0.10} border="border-blue-500" />
-        <StatCard icon={XCircle} label="Out of Stock Items" value={stats?.outOfStock || 0} change="8.4%" delay={0.15} border="border-blue-500" />
-      </motion.div>
+    <span
+      role="img"
+      aria-label={product?.name || "Bakery ingredient"}
+      className={`flex h-full w-full items-center justify-center text-3xl ${className}`}
+    >
+      {emoji}
+    </span>
+  );
+}
 
-      {/* Stat Cards Row 2 */}
-      <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard icon={Boxes} label="Total Suppliers" value={stats?.totalSuppliers || 0} change="8.4%" delay={0.20} border="border-blue-500" />
-        <StatCard icon={Clock} label="Average Order Value" value={`₹${(stats?.avgOrderValue || 0).toLocaleString()}`} delay={0.25} border="border-blue-500" />
-        <StatCard icon={Truck} label="Total Orders" value={stats?.totalOrders || 0} delay={0.30} border="border-blue-500" />
-        <StatCard icon={Wallet} label="Revenue" value={`₹${(stats?.revenue || 0).toLocaleString()}`} delay={0.35} border="border-blue-500" />
-      </motion.div>
+function Panel({ children, className = "" }) {
+  return (
+    <section
+      className={`min-w-0 overflow-hidden rounded-[20px] border border-[#f0dfd4] bg-gradient-to-br from-[#fffdfa] to-[#fff4ed] shadow-[0_3px_10px_rgba(74,31,13,0.10)] ${className}`}
+    >
+      {children}
+    </section>
+  );
+}
 
-      {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-        {/* Pie Chart */}
-        <motion.div
-          variants={itemVariants}
-          className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 p-4 shadow-[0_1px_4px_rgba(10,37,64,0.04)] overflow-hidden"
+function PanelHeading({ icon: Icon, title, action, onAction }) {
+  return (
+    <div className="flex items-center justify-between gap-2 px-4 pb-3 pt-3">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <Icon size={23} strokeWidth={2.2} className="shrink-0 text-[#9a430e]" />
+        <h2 className="truncate font-serif text-[18px] font-bold tracking-tight text-[#55150f]">
+          {title}
+        </h2>
+      </div>
+      {action && (
+        <button
+          type="button"
+          onClick={onAction}
+          className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#55150f] hover:text-[#a34c17]"
         >
-          <div className="mb-3">
-            <h3 className="text-[14px] font-extrabold text-slate-900 tracking-tight">
-              Product Distribution
-            </h3>
-            <p className="text-[11px] text-slate-500 font-semibold mt-0.5">
-              Current operational status
-            </p>
-          </div>
+          {action} <ArrowRight size={14} />
+        </button>
+      )}
+    </div>
+  );
+}
 
-          <div className="flex justify-center">
-            <div className="relative w-[160px] h-[160px]">
+function StatCard({ icon: Icon, label, value, caption, alert = false }) {
+  return (
+    <motion.div
+      whileHover={{ y: -2 }}
+      className={`flex min-h-[92px] items-center gap-3 rounded-[18px] border px-3 py-3 shadow-[0_3px_9px_rgba(74,31,13,0.10)] ${
+        alert
+          ? "border-[#f2d5ce] bg-gradient-to-br from-[#fffaf6] to-[#ffe8e2]"
+          : "border-[#f0dfd4] bg-gradient-to-br from-[#fffaf4] to-[#ffefdF]"
+      }`}
+    >
+      <Icon
+        size={38}
+        strokeWidth={1.7}
+        className={`shrink-0 ${alert ? "text-[#a34c17]" : "text-[#9a430e]"}`}
+      />
+      <div className="min-w-0">
+        <p className="truncate text-[12px] font-bold text-stone-800">{label}</p>
+        <p className="mt-0.5 truncate text-[23px] font-extrabold leading-none tracking-tight text-[#181411]">
+          {value}
+        </p>
+        <p
+          className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+            alert
+              ? "bg-[#ffd5cf] text-[#ae2e24]"
+              : "bg-[#e2f79c] text-[#304513]"
+          }`}
+        >
+          {alert ? <AlertTriangle size={11} /> : <ArrowUpRight size={11} />}
+          {caption}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
+function formatMovementDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
+
+export default function Dashboard() {
+  const navigate = useNavigate();
+  const [inventory, setInventory] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadErrors, setLoadErrors] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadInventory = async () => {
+      const results = await Promise.allSettled([
+        inventoryExecutiveApi.getStockOverview(),
+        inventoryExecutiveApi.getInventoryValue(),
+        inventoryExecutiveApi.getLowStockItems(),
+        stockHistoryAPI.getAll({ page: 1, limit: 100 }),
+        productAPI.getAll({ page: 1, limit: 100, status: "active" }),
+      ]);
+
+      if (!active) return;
+
+      const labels = [
+        "stock overview",
+        "inventory value",
+        "low stock alerts",
+        "recent stock movements",
+        "product list",
+      ];
+      const data = results.map((result, index) => {
+        if (result.status === "rejected") {
+          console.error(`Failed to load ${labels[index]}:`, result.reason);
+          return null;
+        }
+        if (!result.value.data?.success) {
+          console.error(`The ${labels[index]} response was unsuccessful.`);
+          return null;
+        }
+        return result.value.data;
+      });
+
+      setLoadErrors(labels.filter((_, index) => data[index] === null));
+      setInventory({
+        overview: data[0]?.overview || null,
+        inventoryValue: data[1]?.inventoryValue || null,
+        lowStock: data[2]?.products || null,
+        movements: data[3]?.history || null,
+        products: data[4]?.products || null,
+        productTotal: data[4]?.total || 0,
+      });
+      setLoading(false);
+    };
+
+    loadInventory();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const products = inventory?.products || [];
+  const lowStock = useMemo(() => {
+    if (inventory?.lowStock) return inventory.lowStock;
+    return products
+      .filter((product) => stockOf(product) <= reorderOf(product))
+      .sort((left, right) => stockOf(left) - stockOf(right));
+  }, [inventory, products]);
+  const movements = inventory?.movements || [];
+  const upcomingExpiry = useMemo(() => {
+    const now = new Date();
+    return movements
+      .filter((movement) => {
+        if (!movement.expiryDate) return false;
+        const expiryDate = new Date(movement.expiryDate);
+        const days = Math.ceil((expiryDate - now) / 86400000);
+        return days >= 0 && days <= 30;
+      })
+      .sort(
+        (left, right) =>
+          new Date(left.expiryDate) - new Date(right.expiryDate),
+      )
+      .slice(0, 3);
+  }, [movements]);
+  const topProducts = useMemo(
+    () => [...products].sort((left, right) => stockOf(right) - stockOf(left)).slice(0, 3),
+    [products],
+  );
+
+  const overview = inventory?.overview;
+  const categoryGroups = getCategoryGroups(
+    overview?.stockByCategory || [],
+    overview?.totalProducts ?? inventory?.productTotal ?? 0,
+  );
+  const totalProducts =
+    overview?.totalProducts ?? inventory?.productTotal ?? 0;
+  const rawMaterials = categoryGroups.find(
+    (category) => category.name === "Raw Materials",
+  )?.value || 0;
+  const finishedProducts = categoryGroups.find(
+    (category) => category.name === "Finished Products",
+  )?.value || 0;
+  const chartData = categoryGroups.filter((category) => category.value > 0);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[55vh] items-center justify-center">
+        <div
+          role="status"
+          aria-label="Loading stock overview"
+          className="h-10 w-10 animate-spin rounded-full border-4 border-[#8f3908] border-t-transparent"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-3 pb-2"
+    >
+      {loadErrors.length > 0 && (
+        <div
+          role="alert"
+          className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-medium text-amber-900"
+        >
+          Some stock overview details could not be loaded: {loadErrors.join(", ")}.
+        </div>
+      )}
+
+      <section className="relative">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:pr-[190px]">
+          <StatCard
+            icon={Boxes}
+            label="Total Stock Value"
+            value={currencyFormat(inventory?.inventoryValue?.totalSellingValue)}
+            caption="Current stock value"
+          />
+          <StatCard
+            icon={CakeSlice}
+            label="Finished Products"
+            value={numberFormat(finishedProducts)}
+            caption="Ready for sale"
+          />
+          <StatCard
+            icon={Soup}
+            label="Raw Materials"
+            value={numberFormat(rawMaterials)}
+            caption="Ingredients in stock"
+          />
+          <StatCard
+            icon={Package}
+            label="Low Stock Items"
+            value={numberFormat(
+              overview?.lowStockProducts ?? lowStock.length,
+            )}
+            caption="Needs reorder"
+            alert
+          />
+        </div>
+        <div className="pointer-events-none absolute -right-1 -top-5 hidden h-[135px] w-[190px] items-center justify-center xl:flex">
+          <CakeImage className="h-full w-full drop-shadow-[0_8px_7px_rgba(74,31,13,0.18)]" />
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[0.9fr_1.1fr]">
+        <Panel className="min-h-[236px]">
+          <PanelHeading icon={BarChart3} title="Stock Overview" />
+          <div className="flex min-h-[185px] flex-col items-center justify-center gap-2 px-4 pb-4 sm:flex-row sm:gap-5">
+            <div className="relative h-[170px] w-[190px] shrink-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
                     data={chartData}
+                    dataKey="value"
+                    nameKey="name"
                     cx="50%"
                     cy="50%"
-                    innerRadius={45}
-                    outerRadius={72}
-                    paddingAngle={3}
-                    dataKey="value"
+                    innerRadius={56}
+                    outerRadius={83}
+                    paddingAngle={2}
                     stroke="none"
                   >
                     {chartData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={PIE_COLORS[index]} />
+                      <Cell
+                        key={entry.name}
+                        fill={colors[index % colors.length]}
+                      />
                     ))}
                   </Pie>
                   <Tooltip
-                    formatter={(value, name) => [`${value}%`, name]}
+                    formatter={(value, name) => [numberFormat(value), name]}
                     contentStyle={{
-                      borderRadius: "8px",
-                      border: "1px solid #e2e8f0",
-                      boxShadow: "0 4px 12px rgba(10,37,64,0.1)",
-                      fontSize: "11px",
-                      fontWeight: 600,
+                      borderRadius: 10,
+                      border: "1px solid #ead4c9",
+                      fontSize: 11,
                     }}
                   />
                 </PieChart>
               </ResponsiveContainer>
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-[10px] font-semibold text-slate-500">Total</span>
-                <motion.span
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" }}
-                  className="text-[18px] font-extrabold text-slate-900 tracking-tight"
-                >
-                  {stats?.totalProducts || 0}
-                </motion.span>
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-[11px] font-bold text-stone-700">
+                  Total Items
+                </span>
+                <span className="text-[27px] font-extrabold leading-none text-[#55150f]">
+                  {numberFormat(totalProducts)}
+                </span>
               </div>
             </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-3">
-            {chartData.map((item, index) => (
-              <motion.div
-                key={item.name}
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + index * 0.08, duration: 0.4 }}
-                className="flex items-center justify-between gap-1 min-w-0 px-1 py-1"
-              >
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: PIE_COLORS[index] }} />
-                  <span className="text-[11px] font-semibold text-slate-600 truncate">{item.name}</span>
+            <div className="grid w-full max-w-[270px] grid-cols-1 gap-1.5">
+              {categoryGroups.map((category, index) => (
+                <div
+                  key={category.name}
+                  className="flex items-center justify-between gap-3 text-[11px]"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className="h-3 w-3 shrink-0 rounded-[4px]"
+                      style={{ backgroundColor: colors[index % colors.length] }}
+                    />
+                    <span className="truncate font-semibold text-stone-800">
+                      {category.name}
+                    </span>
+                  </div>
+                  <span className="font-bold text-stone-800">
+                    {numberFormat(category.value)}
+                  </span>
                 </div>
-                <span className="text-[11px] font-extrabold text-slate-900 flex-shrink-0">{item.value}%</span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Area Chart */}
-        <motion.div variants={itemVariants} className="lg:col-span-3 bg-white rounded-xl border border-slate-200/80 p-4 shadow-[0_1px_4px_rgba(10,37,64,0.04)]">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
-            <div>
-              <h3 className="text-[14px] font-extrabold text-slate-900 tracking-tight">Monthly Inventory Growth</h3>
-              <p className="text-[11px] text-slate-500 font-semibold mt-0.5">Asset acquisition and retirement trends</p>
-            </div>
-            <div className="flex items-center gap-2 flex-shrink-0">
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold border border-emerald-100"
-              >
-                <TrendingUp size={10} /> +12.5%
-              </motion.div>
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold border border-slate-200 hover:bg-slate-200/70 transition-colors"
-              >
-                This Year <ChevronDown size={10} />
-              </motion.button>
+              ))}
             </div>
           </div>
+        </Panel>
 
-          <div className="mb-2 flex items-center gap-2">
-            <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">Total value</span>
-            <motion.span
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.4 }}
-              className="text-[13px] font-extrabold text-slate-900"
-            >
-              ₹ {(stats?.revenue || 0).toLocaleString()}
-            </motion.span>
-          </div>
-
-          <div className="h-[180px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={monthlyData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="growthGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.55} />
-                    <stop offset="95%" stopColor="#a78bfa" stopOpacity={0.08} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#64748b', fontWeight: 600 }} stroke="#cbd5e1" axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: '#64748b', fontWeight: 600 }} stroke="#cbd5e1" axisLine={false} tickLine={false} tickFormatter={(v) => `${v}L`} />
-                <Tooltip
-                  contentStyle={{
-                    borderRadius: 8,
-                    border: '1px solid #e2e8f0',
-                    boxShadow: '0 4px 12px rgba(10,37,64,0.1)',
-                    padding: '6px 10px',
-                    fontSize: 11,
-                    fontWeight: 600
-                  }}
-                  formatter={(v) => [`${v}L`, 'Inventory']}
-                  cursor={{ stroke: '#8b5cf6', strokeWidth: 1, strokeDasharray: '4 4' }}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="value"
-                  stroke="#8b5cf6"
-                  strokeWidth={2}
-                  fill="url(#growthGrad)"
-                  dot={{ r: 3, fill: '#ffffff', stroke: '#8b5cf6', strokeWidth: 2 }}
-                  activeDot={{ r: 5, fill: '#ffffff', stroke: '#8b5cf6', strokeWidth: 2.5 }}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Low Stock Table */}
-      <motion.div
-        variants={itemVariants}
-        className="bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_4px_rgba(10,37,64,0.04)] overflow-hidden"
-      >
-        <div className="px-4 pt-4 pb-3 flex items-center justify-between">
-          <h3 className="text-[14px] font-extrabold text-slate-900 tracking-tight">Low Stock Alerts</h3>
-          <motion.a
-            whileHover={{ scale: 1.03, x: 3 }}
-            className="flex items-center gap-1 text-[#1e5fa5] font-bold text-[11px] cursor-pointer hover:underline"
-          >
-            View All <Eye size={11} />
-          </motion.a>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="bg-slate-50/70 border-y border-slate-200/70">
-                <th className="px-4 py-2 text-left text-[10px] font-bold text-slate-600 uppercase tracking-wider">Product Name</th>
-                <th className="px-4 py-2 text-left text-[10px] font-bold text-slate-600 uppercase tracking-wider">Category</th>
-                <th className="px-4 py-2 text-left text-[10px] font-bold text-slate-600 uppercase tracking-wider">Current Stock</th>
-                <th className="px-4 py-2 text-left text-[10px] font-bold text-slate-600 uppercase tracking-wider">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lowStock.map((row, idx) => {
-                const critical = row.status === 'Critical';
-                return (
-                  <motion.tr
-                    key={row.name}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + idx * 0.08, duration: 0.4 }}
-                    whileHover={{ backgroundColor: 'rgba(30, 95, 165, 0.03)' }}
-                    className="border-b border-slate-100 last:border-b-0"
+        <Panel className="min-h-[236px]">
+          <PanelHeading
+            icon={AlertTriangle}
+            title="Low Stock Alerts"
+            action="View All"
+            onAction={() => navigate("/stock")}
+          />
+          <div className="overflow-x-auto px-3 pb-3">
+            <table className="w-full min-w-[510px] text-left">
+              <thead>
+                <tr className="rounded-xl bg-[#f9e5d7] text-[11px] font-bold text-[#3d2117]">
+                  <th className="rounded-l-xl px-3 py-2">Item</th>
+                  <th className="px-3 py-2 text-center">Current Stock</th>
+                  <th className="px-3 py-2 text-center">Reorder Level</th>
+                  <th className="rounded-r-xl px-3 py-2 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lowStock.slice(0, 3).map((product, index) => (
+                  <tr
+                    key={product._id || product.name}
+                    className="border-b border-[#f1e4dc] last:border-0"
                   >
-                    <td className="px-4 py-2.5">
-                      <span className="text-[12px] font-bold text-slate-800">{row.name}</span>
+                    <td className="py-1.5 pl-1 pr-2">
+                      <div className="flex items-center gap-2">
+                        <div className="h-10 w-12 shrink-0">
+                          <ProductArtwork product={product} />
+                        </div>
+                        <span className="max-w-[155px] truncate text-[12px] font-semibold text-stone-900">
+                          {product.name}
+                        </span>
+                      </div>
                     </td>
-                    <td className="px-4 py-2.5">
-                      <span className="text-[12px] font-semibold text-slate-600">{row.category}</span>
+                    <td className="px-3 py-1.5 text-center text-[12px] font-bold text-stone-800">
+                      {numberFormat(stockOf(product))} {product.unit || ""}
                     </td>
-                    <td className="px-4 py-2.5">
-                      <span className={`text-[12px] font-extrabold ${critical ? 'text-red-600' : 'text-slate-700'}`}>
-                        {row.stock}
+                    <td className="px-3 py-1.5 text-center text-[12px] font-bold text-stone-800">
+                      {numberFormat(reorderOf(product))} {product.unit || ""}
+                    </td>
+                    <td className="px-3 py-1.5 text-center">
+                      <span className="inline-flex whitespace-nowrap rounded-full bg-[#ffd6d0] px-3 py-1 text-[10px] font-bold text-[#ad2a20]">
+                        {stockOf(product) <= 0 ? "Out of Stock" : "Low Stock"}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5">
-                      <motion.span
-                        whileHover={{ scale: 1.05 }}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border ${
-                          critical
-                            ? 'bg-red-50 text-red-700 border-red-200'
-                            : 'bg-yellow-50 text-yellow-700 border-yellow-200'
+                  </tr>
+                ))}
+                {!loading && lowStock.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan="4"
+                      className="py-8 text-center text-xs text-stone-500"
+                    >
+                      No products need reordering.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[1.4fr_1fr_1fr]">
+        <Panel className="min-h-[225px]">
+          <PanelHeading
+            icon={RefreshCw}
+            title="Recent Stock Movements"
+            action="View All"
+            onAction={() => navigate("/product-history")}
+          />
+          <div className="overflow-x-auto px-3 pb-3">
+            <table className="w-full min-w-[490px] text-left">
+              <thead>
+                <tr className="bg-[#f9e5d7] text-[10px] font-bold text-[#3d2117]">
+                  <th className="rounded-l-xl px-2.5 py-2">Date &amp; Time</th>
+                  <th className="px-2.5 py-2">Item</th>
+                  <th className="px-2.5 py-2">Type</th>
+                  <th className="px-2.5 py-2">Quantity</th>
+                  <th className="rounded-r-xl px-2.5 py-2">Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                {movements.slice(0, 4).map((movement, index) => {
+                  const quantity = Number(movement.quantityChange || 0);
+                  const isStockIn = quantity > 0;
+                  return (
+                    <tr
+                      key={movement._id || `${movement.createdAt}-${index}`}
+                      className="border-b border-[#f1e4dc] last:border-0"
+                    >
+                      <td className="whitespace-nowrap px-2.5 py-2 text-[10px] font-medium text-stone-700">
+                        {formatMovementDate(movement.createdAt)}
+                      </td>
+                      <td className="max-w-[120px] truncate px-2.5 py-2 text-[11px] font-semibold text-stone-900">
+                        {movement.product?.name || "Unknown product"}
+                      </td>
+                      <td className="px-2.5 py-2">
+                        <span
+                          className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[9px] font-bold ${
+                            isStockIn
+                              ? "bg-[#e5f5b0] text-[#354719]"
+                              : "bg-[#ffdcd4] text-[#8e2b20]"
+                          }`}
+                        >
+                          {isStockIn ? (
+                            <ArrowDownRight size={10} />
+                          ) : (
+                            <ArrowUpRight size={10} />
+                          )}
+                          {movement.transactionType || "Adjustment"}
+                        </span>
+                      </td>
+                      <td
+                        className={`whitespace-nowrap px-2.5 py-2 text-[11px] font-bold ${
+                          isStockIn ? "text-[#46721e]" : "text-[#9d3326]"
                         }`}
                       >
-                        <span className={`w-2 h-2 rounded-full ${critical ? 'bg-red-500' : 'bg-yellow-500'} animate-pulse`} />
-                        {row.status}
-                      </motion.span>
+                        {quantity > 0 ? "+" : ""}
+                        {numberFormat(quantity)}
+                      </td>
+                      <td className="whitespace-nowrap px-2.5 py-2 text-[10px] font-medium text-stone-700">
+                        {movement.reference || "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
+                {movements.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan="5"
+                      className="py-8 text-center text-xs text-stone-500"
+                    >
+                      No recent stock movements.
                     </td>
-                  </motion.tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </motion.div>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+
+        <Panel className="min-h-[225px]">
+          <PanelHeading
+            icon={CalendarDays}
+            title="Expiry Management"
+            action="View All"
+            onAction={() => navigate("/warranty")}
+          />
+          <div className="space-y-2 px-3 pb-3">
+            {upcomingExpiry.map((movement) => {
+              const days = Math.ceil(
+                (new Date(movement.expiryDate) - new Date()) / 86400000,
+              );
+              return (
+                <div
+                  key={movement._id}
+                  className="flex items-center gap-2 rounded-xl bg-white/70 px-2 py-1.5"
+                >
+                  <div className="h-11 w-12 shrink-0">
+                    <ProductArtwork product={movement.product} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[12px] font-semibold text-stone-900">
+                      {movement.product?.name || "Stock batch"}
+                    </p>
+                    <p className="text-[11px] font-bold text-[#b92f23]">
+                      Exp:{" "}
+                      {new Date(movement.expiryDate).toLocaleDateString(
+                        "en-IN",
+                        { day: "numeric", month: "short", year: "numeric" },
+                      )}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#ffe18f] px-2.5 py-1 text-[11px] font-extrabold text-stone-900">
+                    {days} {days === 1 ? "Day" : "Days"}
+                  </span>
+                </div>
+              );
+            })}
+            {upcomingExpiry.length === 0 && (
+              <div className="flex min-h-[130px] flex-col items-center justify-center text-center">
+                <Clock3 size={24} className="mb-2 text-[#b85b20]" />
+                <p className="text-xs font-semibold text-stone-700">
+                  No upcoming expiry records
+                </p>
+                <p className="mt-1 text-[10px] text-stone-500">
+                  Expiry dates for the next 30 days will appear here.
+                </p>
+              </div>
+            )}
+          </div>
+        </Panel>
+
+        <Panel className="min-h-[225px]">
+          <PanelHeading icon={Crown} title="Top Stocked Products" />
+          <div className="grid grid-cols-3 gap-1 px-2 pb-3">
+            {topProducts.map((product) => (
+              <div
+                key={product._id || product.name}
+                className="flex min-w-0 flex-col items-center rounded-xl bg-white/45 px-1.5 py-2 text-center"
+              >
+                <div className="h-[75px] w-full">
+                  <ProductArtwork product={product} />
+                </div>
+                <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] font-bold leading-4 text-stone-900">
+                  {product.name}
+                </p>
+                <span className="mt-1 rounded-full bg-[#e5f5a8] px-2.5 py-1 text-[10px] font-extrabold text-[#354719]">
+                  Stock: {numberFormat(stockOf(product))}
+                </span>
+              </div>
+            ))}
+            {topProducts.length === 0 && (
+              <div className="col-span-3 flex min-h-[150px] items-center justify-center text-xs text-stone-500">
+                No stock products to display.
+              </div>
+            )}
+          </div>
+        </Panel>
+      </div>
+
+      <div className="sr-only">
+        <span>{numberFormat(totalProducts)} products in stock</span>
+      </div>
     </motion.div>
   );
 }

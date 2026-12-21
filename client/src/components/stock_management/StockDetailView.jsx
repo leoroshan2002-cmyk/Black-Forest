@@ -42,7 +42,7 @@ export default function ProductDetailView({ productId, onBack }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-32">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
   }
@@ -53,7 +53,7 @@ export default function ProductDetailView({ productId, onBack }) {
         <p className="text-slate-500">{error || "Product not found"}</p>
         <button
           onClick={onBack}
-          className="mt-4 px-4 py-2 rounded bg-[#1e5fa5] text-white text-sm font-semibold hover:bg-[#0a57c4] transition-colors"
+          className="mt-4 px-4 py-2 rounded bg-[#8f3908] text-white text-sm font-semibold hover:bg-[#54200b] transition-colors"
         >
           Back to Products
         </button>

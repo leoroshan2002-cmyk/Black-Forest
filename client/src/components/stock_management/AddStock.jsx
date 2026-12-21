@@ -10,8 +10,8 @@ import {
 } from "lucide-react";
 import { productAPI, stockEntryAPI, warehouseAPI } from "../../api";
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 
 const Field = ({ label, required, children }) => (
   <div>
@@ -24,7 +24,7 @@ const Field = ({ label, required, children }) => (
 );
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-[13px] font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 transition-all";
+  "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-[13px] font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 transition-all";
 
 export default function AddStock({ onBack, onStockAdded }) {
   const [loading, setLoading] = useState(true);
@@ -220,7 +220,7 @@ export default function AddStock({ onBack, onStockAdded }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-32">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
   }
@@ -264,7 +264,7 @@ export default function AddStock({ onBack, onStockAdded }) {
       {/* Stock Information */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
         <h3 className="text-[15px] font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <Package size={16} className="text-[#1e5fa5]" /> Stock Information
+          <Package size={16} className="text-[#8f3908]" /> Stock Information
         </h3>
         <div className="grid grid-cols-3 gap-4">
           <Field label="Reference No" required>
@@ -374,7 +374,7 @@ export default function AddStock({ onBack, onStockAdded }) {
           </h3>
           <button
             onClick={addItem}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#1e5fa5] text-[#1e5fa5] text-[12px] font-semibold hover:bg-[#1e5fa5]/5 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#8f3908] text-[#8f3908] text-[12px] font-semibold hover:bg-[#8f3908]/5 transition-colors"
           >
             <Plus size={14} /> Add Items
           </button>
@@ -429,7 +429,7 @@ export default function AddStock({ onBack, onStockAdded }) {
                         setShowProductDropdown(idx);
                       }}
                       onFocus={() => setShowProductDropdown(idx)}
-                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#1e5fa5]/30"
+                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#8f3908]/30"
                       placeholder="Search product..."
                     />
                     {showProductDropdown === idx && item.productName && (
@@ -472,7 +472,7 @@ export default function AddStock({ onBack, onStockAdded }) {
                       onChange={(e) =>
                         handleItemChange(idx, "skuCode", e.target.value)
                       }
-                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#1e5fa5]/30"
+                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#8f3908]/30"
                       placeholder="SKU"
                     />
                   </td>
@@ -483,7 +483,7 @@ export default function AddStock({ onBack, onStockAdded }) {
                       onChange={(e) =>
                         handleItemChange(idx, "unit", e.target.value)
                       }
-                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#1e5fa5]/30"
+                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#8f3908]/30"
                       placeholder="Unit"
                     />
                   </td>
@@ -494,7 +494,7 @@ export default function AddStock({ onBack, onStockAdded }) {
                       onChange={(e) =>
                         handleItemChange(idx, "quantity", e.target.value)
                       }
-                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#1e5fa5]/30"
+                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#8f3908]/30"
                       min="1"
                     />
                   </td>
@@ -505,7 +505,7 @@ export default function AddStock({ onBack, onStockAdded }) {
                       onChange={(e) =>
                         handleItemChange(idx, "unitCost", e.target.value)
                       }
-                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#1e5fa5]/30"
+                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#8f3908]/30"
                       min="0"
                     />
                   </td>
@@ -519,7 +519,7 @@ export default function AddStock({ onBack, onStockAdded }) {
                       onChange={(e) =>
                         handleItemChange(idx, "expiryDate", e.target.value)
                       }
-                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#1e5fa5]/30"
+                      className="w-full px-2 py-1.5 rounded border border-slate-200 text-[12px] focus:outline-none focus:ring-1 focus:ring-[#8f3908]/30"
                     />
                   </td>
                   <td className="px-3 py-2 text-center">
@@ -548,7 +548,7 @@ export default function AddStock({ onBack, onStockAdded }) {
           </div>
           <div className="text-[13px] font-bold text-slate-900">
             Total Cost:{" "}
-            <span className="text-[#1e5fa5]">
+            <span className="text-[#8f3908]">
               ₹{totalCost.toLocaleString("en-IN")}
             </span>
           </div>
@@ -580,11 +580,11 @@ export default function AddStock({ onBack, onStockAdded }) {
         </div>
 
         <Field label="Attachments (Optional)">
-          <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-[#1e5fa5]/50 transition-colors cursor-pointer">
+          <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-[#8f3908]/50 transition-colors cursor-pointer">
             <Upload size={32} className="text-slate-400 mx-auto mb-2" />
             <p className="text-[13px] text-slate-500 font-medium">
               Drag & Drop or{" "}
-              <span className="text-[#1e5fa5] font-semibold">Choose file</span>
+              <span className="text-[#8f3908] font-semibold">Choose file</span>
             </p>
             <p className="text-[11px] text-slate-400 mt-1">
               PNG, JPG, PDF (max 5MB)

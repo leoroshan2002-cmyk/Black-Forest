@@ -138,7 +138,7 @@ export default function BillDetails() {
         <div className="flex flex-col justify-between gap-5 border-b border-slate-200 pb-6 sm:flex-row">
           <div>
             <h2 className="text-2xl font-bold text-blue-600">
-              Pearls IT Hub
+              Black Forest Bakery & Cakes
             </h2>
             <p className="mt-2 text-sm text-slate-500">
               Billing and Inventory Management

@@ -25,8 +25,8 @@ import ProductDetailView from "../../components/product_management/ProductDetail
 import EditProductView from "../../components/product_management/EditProductView";
 import { productAPI } from "../../api";
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 const ITEMS_PER_PAGE = 10;
 const Field = ({ label, required, children }) => (
   <div>
@@ -39,7 +39,7 @@ const Field = ({ label, required, children }) => (
 );
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 focus:bg-white transition-all";
+  "w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 focus:bg-white transition-all";
 
 const Dropdown = ({ label, onChange, options }) => {
   const [open, setOpen] = useState(false);
@@ -87,7 +87,7 @@ useEffect(() => {
                 onChange(opt);
                 setOpen(false);
               }}
-              className="w-full text-left px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#0a57c4]/10 hover:text-[#1e5fa5] transition-colors"
+              className="w-full text-left px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#54200b]/10 hover:text-[#8f3908] transition-colors"
             >
               {opt}
             </button>
@@ -243,7 +243,7 @@ export default function Products() {
   if (loading)
     return (
       <div className="flex items-center justify-center h-full py-32">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
 
@@ -324,14 +324,14 @@ export default function Products() {
             <motion.button
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.95 }}
-              className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0a57c4] to-[#1e5fa5] flex items-center justify-center shadow-md"
+              className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#54200b] to-[#8f3908] flex items-center justify-center shadow-md"
             >
               <Bell size={20} className="text-white" />
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.06, rotate: 30 }}
               whileTap={{ scale: 0.95 }}
-              className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0a57c4] to-[#1e5fa5] flex items-center justify-center shadow-md"
+              className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#54200b] to-[#8f3908] flex items-center justify-center shadow-md"
             >
               <Settings size={20} className="text-white" />
             </motion.button>
@@ -424,7 +424,7 @@ export default function Products() {
                   .join("");
                 printWindow.document
                   .write(`<html><head><title>Products Report</title>
-                  <style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:12px}th{background:#1e5fa5;color:white}tr:nth-child(even){background:#f9f9f9}h1{color:#1e5fa5}</style></head>
+                  <style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:12px}th{background:#8f3908;color:white}tr:nth-child(even){background:#f9f9f9}h1{color:#8f3908}</style></head>
                   <body><h1>Products Report</h1><p>Date: ${new Date().toLocaleDateString()}</p>
                   <table><thead><tr><th>#</th><th>Name</th><th>SKU</th><th>Category</th><th>Sub Category</th><th>Brand</th><th>Unit</th><th>Price</th><th>Stock</th><th>Status</th><th>Stock Status</th></tr></thead>
                   <tbody>${rows}</tbody></table></body></html>`);
@@ -607,7 +607,7 @@ export default function Products() {
         }}
       />
     ) : (
-      <Box size={16} className="text-[#1e5fa5]" />
+      <Box size={16} className="text-[#8f3908]" />
     )}
   </div>
 </td>
@@ -717,7 +717,7 @@ export default function Products() {
           <div className="px-4 pt-2 pb-4 flex items-center justify-between flex-wrap gap-3">
             <p className="text-sm font-semibold text-slate-500">
               Showing{" "}
-              <span className="text-[#1e5fa5]">
+              <span className="text-[#8f3908]">
                 {products.length > 0
                   ? (currentPage - 1) * ITEMS_PER_PAGE + 1
                   : 0}

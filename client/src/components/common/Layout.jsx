@@ -3,23 +3,26 @@ import { useState } from "react";
 import { Outlet, useLocation, Link, useNavigate, Navigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  Home,
   LayoutDashboard,
-  Package,
+  Boxes,
+  CakeSlice,
   Warehouse,
-  History,
+  ClipboardList,
   ShoppingCart,
   Wrench,
-  ShieldCheck,
   Building2,
   FileSearch,
   BarChart3,
   Bell,
   Users,
   LogOut,
-  Globe,
   Menu,
   ChevronDown,
   Receipt,
+  Search,
+  User,
+  FileText,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import {
@@ -31,8 +34,9 @@ import {
 
 const pageMeta = {
   "/dashboard": {
-    title: "Dashboard",
-    subtitle: "Inventory Overview",
+    title: "Inventory Management",
+    subtitle:
+      "Track and manage your bakery stock, ingredients, and finished products.",
   },
   "/executive/inventory-executive-dashboard": {
     title: "Inventory Executive Dashboard",
@@ -117,14 +121,89 @@ const pageMeta = {
 
 const navItems = [
   {
-    group: "MAIN",
+    id: "primary",
+    group: "",
     items: [
       {
         path: "/dashboard",
-        icon: LayoutDashboard,
+        icon: Home,
         label: "Dashboard",
         module: "Dashboard",
       },
+      {
+        id: "inventory",
+        icon: Boxes,
+        label: "Inventory",
+        module: "Stock Management",
+        children: [
+          {
+            path: "/stock",
+            label: "Stock Overview",
+            module: "Stock Management",
+          },
+          {
+            path: "/stock-in/new",
+            label: "Stock In (Purchase)",
+            module: "Stock Management",
+          },
+          {
+            path: "/stock-out/new",
+            label: "Stock Out (Sales)",
+            module: "Stock Management",
+          },
+          {
+            path: "/stock-transfer/new",
+            label: "Stock Transfer",
+            module: "Stock Management",
+          },
+          {
+            path: "/manual-adjustment/new",
+            label: "Create Adjustment",
+            module: "Inventory Maintenance",
+          },
+          {
+            path: "/warranty",
+            label: "Expiry Management",
+            module: "Product Management",
+          },
+          {
+            path: "/product-history",
+            label: "Movement History",
+            module: "Stock Management",
+          },
+        ],
+      },
+      {
+        path: "/products",
+        icon: CakeSlice,
+        label: "Products",
+        module: "Product Management",
+      },
+      {
+        path: "/purchase-orders",
+        icon: ClipboardList,
+        label: "Purchase Orders",
+        module: "Purchase Orders",
+      },
+      {
+        path: "/orders",
+        icon: ShoppingCart,
+        label: "Sales",
+        module: "Customer & Order Management",
+      },
+      {
+        path: "/reports",
+        icon: BarChart3,
+        label: "Reports",
+        module: "Reports & Analytics",
+      },
+    ],
+  },
+  {
+    id: "management",
+    group: "",
+    separator: true,
+    items: [
       {
         path: "/executive/inventory-executive-dashboard",
         icon: Warehouse,
@@ -138,51 +217,19 @@ const navItems = [
         roles: ["Billing Executive"],
       },
       {
-      path: "/manager/dashboard",
-      icon: LayoutDashboard,
-      label: "Manager Dashboard",
+        path: "/manager/dashboard",
+        icon: LayoutDashboard,
+        label: "Manager Dashboard",
       },
       {
-        path: "/products",
-        icon: Package,
-        label: "Product Management",
-        module: "Product Management",
-      },
-      {
-        path: "/stock",
-        icon: Warehouse,
-        label: "Stock Management",
-        module: "Stock Management",
-      },
-      {
-        path: "/product-history",
-        icon: History,
-        label: "Product Movement History",
-        module: "Stock Management",
-        children: [
-          { path: "/product-history?tab=all", label: "All Movements" },
-          { path: "/product-history?tab=stock-in", label: "Stock In" },
-          { path: "/product-history?tab=stock-out", label: "Stock Out" },
-          { path: "/product-history?tab=transfer", label: "Stock Transfer" },
-          { path: "/product-history?tab=returns", label: "Returns" },
-          { path: "/product-history?tab=adjustments", label: "Adjustments" },
-        ],
-      },
-      {
-        path: "/purchase-orders",
-        icon: ShoppingCart,
-        label: "Purchase Orders",
-        module: "Purchase Orders",
-      },
-      {
-        path: "/inventory-maintenance",
+        id: "inventory-maintenance",
         icon: Wrench,
         label: "Inventory Maintenance",
         module: "Inventory Maintenance",
         children: [
           {
             path: "/inventory-maintenance?tab=adjustments",
-            label: "Adjustments",
+            label: "Adjustment Management",
           },
           {
             path: "/inventory-maintenance?tab=cycle-count",
@@ -196,21 +243,7 @@ const navItems = [
             path: "/inventory-maintenance?tab=stock-count",
             label: "Stock Count",
           },
-          {
-            path: "/inventory-maintenance?tab=adjustments",
-            label: "Adjustments",
-          },
-          {
-            path: "/inventory-maintenance?tab=adjustment-history",
-            label: "Adjustment History",
-          },
         ],
-      },
-      {
-        path: "/warranty",
-        icon: ShieldCheck,
-        label: "Warranty Tracking",
-        module: "Product Management",
       },
       {
         path: "/vendors",
@@ -224,12 +257,13 @@ const navItems = [
         label: "Inventory Audit",
         module: "Inventory Audit",
       },
-      {
-        path: "/reports",
-        icon: BarChart3,
-        label: "Reports & Analytics",
-        module: "Reports & Analytics",
-      },
+    ],
+  },
+  {
+    id: "system",
+    group: "",
+    separator: true,
+    items: [
       {
         path: "/notifications",
         icon: Bell,
@@ -239,12 +273,29 @@ const navItems = [
       {
         path: "/users",
         icon: Users,
-        label: "User & Role Management",
+        label: "User Management",
         module: "User & Role Management",
       },
     ],
   },
 ];
+
+const sidebarLinkBase =
+  "flex items-center rounded-xl border px-3 py-2 text-[13px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd071] focus-visible:ring-offset-2 focus-visible:ring-offset-[#351507]";
+const sidebarLinkActive =
+  "border-[#efb34d] bg-[#fff1e2] font-semibold text-[#351507] shadow-[0_6px_18px_rgba(0,0,0,0.22)]";
+const sidebarLinkIdle =
+  "border-transparent text-[#fff3e8] hover:border-[#e6a544] hover:bg-[#f4c985] hover:text-[#351507]";
+const sidebarLinkActiveStyle = {
+  backgroundColor: "#fff1e2",
+  borderColor: "#efb34d",
+  color: "#351507",
+};
+const sidebarChildActiveStyle = {
+  backgroundColor: "#f4c985",
+  borderColor: "#351507",
+  color: "#351507",
+};
 
 function LayoutContent() {
   const { logout, user } = useAuth();
@@ -273,8 +324,8 @@ function LayoutContent() {
     .toUpperCase();
 
   const [expandedItems, setExpandedItems] = useState({
-    "/product-history": true,
-    "/inventory-maintenance": true,
+    inventory: true,
+    "inventory-maintenance": true,
   });
 
   const meta = pageMeta[location.pathname] || {
@@ -307,16 +358,21 @@ function LayoutContent() {
     exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
   };
 
-  const isActive = (path) => location.pathname === path;
+  const normalizePath = (path) =>
+    path && path.length > 1 ? path.replace(/\/+$/, "") : path;
+  const isActive = (path) =>
+    Boolean(path) &&
+    normalizePath(location.pathname) === normalizePath(path);
 
-  const sidebarWidth = sidebarCollapsed ? 72 : 240;
+  const isStockOutPage = location.pathname === "/stock-out/new";
+  const sidebarWidth = sidebarCollapsed ? 72 : 248;
 
   return (
     <div
-      className="flex h-screen overflow-hidden"
+      className="flex h-screen overflow-hidden bg-bakery-cream"
       style={{
         background:
-          "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #eef2f7 100%)",
+          "linear-gradient(135deg, #fff8f4 0%, #f8eee7 50%, #fff8f4 100%)",
       }}
     >
       {/* Sidebar */}
@@ -326,47 +382,76 @@ function LayoutContent() {
         className="flex-shrink-0 flex flex-col h-full z-20 overflow-hidden"
         style={{
           background:
-            "linear-gradient(180deg, #0a2540 0%, #0d3054 60%, #0a2540 100%)",
+            "linear-gradient(180deg, #351507 0%, #54200b 60%, #351507 100%)",
         }}
       >
         {/* Logo */}
-        <div className="px-4 py-4 flex items-center gap-2 border-b border-white/10">
-          <motion.div
-            animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.05, 1] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            className="w-9 h-9 rounded-xl bg-gradient-to-br from-white/15 to-white/5 backdrop-blur flex items-center justify-center text-white shadow-lg border border-white/10 flex-shrink-0"
-          >
-            <Globe size={20} className="text-sky-300" />
-          </motion.div>
+        <div className="flex flex-col items-center px-3 pb-1 pt-4">
+          <div className="flex items-center justify-center gap-2">
+            <motion.div
+              animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.05, 1] }}
+              transition={{ duration: 4, repeat: Infinity }}
+              className="h-10 w-10 flex-shrink-0 rounded-xl border border-white/10 bg-gradient-to-br from-orange-300/30 to-amber-100/10 shadow-lg"
+            >
+              <img
+                src="/black-forest-mark.svg"
+                alt=""
+                className="h-full w-full rounded-xl"
+              />
+            </motion.div>
 
-          <AnimatePresence>
-            {!sidebarCollapsed && (
-              <motion.div
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "auto" }}
-                exit={{ opacity: 0, width: 0 }}
-                transition={{ duration: 0.2 }}
-                className="overflow-hidden whitespace-nowrap"
-              >
-                <h1 className="font-extrabold text-white text-[18px] tracking-tight">
-                  PEARLS IT HUB
-                </h1>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            <AnimatePresence>
+              {!sidebarCollapsed && (
+                <motion.div
+                  initial={{ opacity: 0, width: 0 }}
+                  animate={{ opacity: 1, width: "auto" }}
+                  exit={{ opacity: 0, width: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden whitespace-nowrap"
+                >
+                  <div className="leading-tight">
+                    <h1 className="font-extrabold text-[15px] tracking-wide text-white">
+                      BLACK FOREST
+                    </h1>
+                    <p className="text-[10px] text-orange-100/85">
+                      Bakery &amp; Cakes
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          {!sidebarCollapsed && (
+            <svg
+              viewBox="0 0 190 20"
+              aria-hidden="true"
+              className="mt-1 h-5 w-full"
+            >
+              <path
+                d="M3 15C44 -2 117 25 187 5"
+                fill="none"
+                stroke="#d99a31"
+                strokeLinecap="round"
+                strokeWidth="2.5"
+              />
+            </svg>
+          )}
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 py-3 px-2 overflow-y-auto space-y-4">
+        <nav className="flex-1 overflow-y-auto space-y-2 px-2 py-2">
           {navItems.map((group) => (
-            <div key={group.group}>
+            <div key={group.id}>
+              {group.separator && (
+                <div className="mx-2 my-2 border-t border-orange-100/20" />
+              )}
               <AnimatePresence>
-                {!sidebarCollapsed && (
+                {!sidebarCollapsed && group.group && (
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="px-2 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-[0.12em]"
+                    className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-orange-200/70"
                   >
                     {group.group}
                   </motion.p>
@@ -384,10 +469,11 @@ function LayoutContent() {
                   )
                   .map((item, index) => {
                     const Icon = item.icon;
+                    const itemKey = item.id || item.path;
                     const active = isActive(item.path);
                     const hasChildren =
                       item.children && item.children.length > 0;
-                    const isExpanded = expandedItems[item.path];
+                    const isExpanded = expandedItems[itemKey];
 
                     const isChildActive =
                       hasChildren &&
@@ -396,7 +482,8 @@ function LayoutContent() {
                           child.path.split("?");
 
                         return (
-                          location.pathname === childPath &&
+                          normalizePath(location.pathname) ===
+                            normalizePath(childPath) &&
                           location.search ===
                             (childSearch ? `?${childSearch}` : "")
                         );
@@ -404,49 +491,55 @@ function LayoutContent() {
 
                     return (
                       <motion.div
-                        key={item.path}
+                        key={itemKey}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.03, duration: 0.3 }}
                       >
                         {hasChildren ? (
                           <div>
-                            <motion.div
+                            <motion.button
+                              type="button"
+                              aria-expanded={Boolean(isExpanded)}
+                              aria-label={
+                                sidebarCollapsed ? item.label : undefined
+                              }
                               whileHover={{
                                 x: sidebarCollapsed ? 0 : 4,
                               }}
                               whileTap={{ scale: 0.98 }}
                               onClick={() => {
-                                if (!sidebarCollapsed) {
+                                if (sidebarCollapsed) {
+                                  setSidebarCollapsed(false);
                                   setExpandedItems((prev) => ({
                                     ...prev,
-                                    [item.path]: true,
+                                    [itemKey]: true,
+                                  }));
+                                } else {
+                                  setExpandedItems((prev) => ({
+                                    ...prev,
+                                    [itemKey]: !prev[itemKey],
                                   }));
                                 }
-
-                                navigate(item.path);
                               }}
-                              className={`flex items-center ${
+                              className={`group w-full ${
                                 sidebarCollapsed ? "justify-center" : "px-3"
-                              } py-2 rounded-lg cursor-pointer transition-all duration-200 ${
+                              } ${sidebarLinkBase} text-left ${
                                 active || isChildActive
-                                  ? "bg-[#1e5fa5]/70 text-white shadow-lg shadow-black/10 border border-white/10"
-                                  : "text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
+                                  ? sidebarLinkActive
+                                  : sidebarLinkIdle
                               }`}
+                              style={
+                                active || isChildActive
+                                  ? sidebarLinkActiveStyle
+                                  : undefined
+                              }
                             >
-                              <div
-                                className={`transition-transform ${
-                                  active || isChildActive
-                                    ? "text-white"
-                                    : "text-slate-400"
-                                }`}
-                              >
-                                <Icon size={16} />
-                              </div>
+                              <Icon size={18} className="shrink-0" />
 
                               {!sidebarCollapsed && (
                                 <>
-                                  <span className="ml-2.5 font-medium text-[13px] flex-1 tracking-wide whitespace-nowrap">
+                                  <span className="ml-2.5 flex-1 whitespace-nowrap font-medium tracking-wide">
                                     {item.label}
                                   </span>
 
@@ -458,12 +551,12 @@ function LayoutContent() {
                                   >
                                     <ChevronDown
                                       size={14}
-                                      className="text-slate-400"
+                                      className="text-current opacity-75"
                                     />
                                   </motion.div>
                                 </>
                               )}
-                            </motion.div>
+                            </motion.button>
 
                             <AnimatePresence>
                               {isExpanded && !sidebarCollapsed && (
@@ -475,43 +568,59 @@ function LayoutContent() {
                                   className="overflow-hidden"
                                 >
                                   <div className="pl-5 py-1 space-y-0.5">
-                                    {item.children.map((child) => {
-                                      const [childPath, childSearch = ""] =
-                                        child.path.split("?");
+                                    {item.children
+                                      .filter(
+                                        (child) =>
+                                          !child.module ||
+                                          canViewModule(child.module)
+                                      )
+                                      .map((child) => {
+                                        const [childPath, childSearch = ""] =
+                                          child.path.split("?");
 
-                                      const childActive =
-                                        location.pathname === childPath &&
-                                        location.search ===
-                                          (childSearch
-                                            ? `?${childSearch}`
-                                            : "");
+                                        const childActive =
+                                          normalizePath(location.pathname) ===
+                                            normalizePath(childPath) &&
+                                          location.search ===
+                                            (childSearch
+                                              ? `?${childSearch}`
+                                              : "");
 
-                                      return (
-                                        <Link
-                                          key={child.path}
-                                          to={child.path}
-                                        >
-                                          <motion.div
-                                            whileHover={{ x: 3 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            className={`flex items-center px-3 py-1.5 rounded-md text-[12px] font-medium transition-all duration-200 ${
-                                              childActive
-                                                ? "bg-white/15 text-white"
-                                                : "text-slate-400 hover:text-white hover:bg-white/5"
-                                            }`}
+                                        return (
+                                          <Link
+                                            key={child.path}
+                                            to={child.path}
+                                            aria-current={
+                                              childActive ? "page" : undefined
+                                            }
+                                            className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd071] focus-visible:ring-offset-2 focus-visible:ring-offset-[#351507]"
                                           >
-                                            <div
-                                              className={`w-1.5 h-1.5 rounded-full mr-2 ${
+                                            <motion.div
+                                              whileHover={{ x: 3 }}
+                                              whileTap={{ scale: 0.98 }}
+                                              className={`flex items-center rounded-lg border-l-4 px-3 py-1.5 text-[12px] transition-all duration-200 ${
                                                 childActive
-                                                  ? "bg-white"
-                                                  : "bg-slate-500"
+                                                  ? "border-[#351507] bg-[#f4c985] font-semibold text-[#351507] shadow-sm"
+                                                  : "border-transparent text-[#f5e9e1] hover:bg-[#8f3908] hover:text-white"
                                               }`}
-                                            />
-                                            {child.label}
-                                          </motion.div>
-                                        </Link>
-                                      );
-                                    })}
+                                              style={
+                                                childActive
+                                                  ? sidebarChildActiveStyle
+                                                  : undefined
+                                              }
+                                            >
+                                              <div
+                                                className={`mr-2 h-1.5 w-1.5 rounded-full ${
+                                                  childActive
+                                                    ? "bg-current"
+                                                    : "bg-[#f2c46d]"
+                                                }`}
+                                              />
+                                              {child.label}
+                                            </motion.div>
+                                          </Link>
+                                        );
+                                      })}
                                   </div>
                                 </motion.div>
                               )}
@@ -521,27 +630,26 @@ function LayoutContent() {
                           <Link
                             to={item.path}
                             title={sidebarCollapsed ? item.label : ""}
+                            aria-current={active ? "page" : undefined}
+                            className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd071] focus-visible:ring-offset-2 focus-visible:ring-offset-[#351507]"
                           >
                             <motion.div
                               whileHover={{
                                 x: sidebarCollapsed ? 0 : 4,
                               }}
                               whileTap={{ scale: 0.98 }}
-                              className={`flex items-center ${
+                              className={`group ${
                                 sidebarCollapsed ? "justify-center" : "px-3"
-                              } py-2 rounded-lg cursor-pointer transition-all duration-200 ${
+                              } ${sidebarLinkBase} ${
                                 active
-                                  ? "bg-[#1e5fa5]/70 text-white shadow-lg shadow-black/10 border border-white/10"
-                                  : "text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
+                                  ? sidebarLinkActive
+                                  : sidebarLinkIdle
                               }`}
+                              style={
+                                active ? sidebarLinkActiveStyle : undefined
+                              }
                             >
-                              <div
-                                className={`transition-transform ${
-                                  active ? "text-white" : "text-slate-400"
-                                }`}
-                              >
-                                <Icon size={16} />
-                              </div>
+                              <Icon size={18} className="shrink-0" />
 
                               <AnimatePresence>
                                 {!sidebarCollapsed && (
@@ -550,7 +658,7 @@ function LayoutContent() {
                                     animate={{ opacity: 1, width: "auto" }}
                                     exit={{ opacity: 0, width: 0 }}
                                     transition={{ duration: 0.2 }}
-                                    className="ml-2.5 font-medium text-[13px] flex-1 tracking-wide overflow-hidden whitespace-nowrap"
+                                    className="ml-2.5 flex-1 overflow-hidden whitespace-nowrap font-medium tracking-wide"
                                   >
                                     {item.label}
                                   </motion.span>
@@ -569,7 +677,7 @@ function LayoutContent() {
 
         {/* Logout */}
         <div
-          className={`px-2 pb-2 space-y-0.5 border-t border-white/5 pt-2 ${
+          className={`space-y-0.5 border-t border-white/15 px-2 pb-2 pt-2 ${
             sidebarCollapsed ? "flex justify-center" : ""
           }`}
         >
@@ -578,11 +686,14 @@ function LayoutContent() {
             whileTap={{ scale: 0.98 }}
             onClick={logout}
             title={sidebarCollapsed ? "Log out" : ""}
-            className={`flex items-center ${
+            className={`group flex items-center ${
               sidebarCollapsed ? "justify-center" : "w-full px-3"
-            } py-2 rounded-lg text-slate-300 hover:text-white hover:bg-red-500/10 transition-all duration-200`}
+            } rounded-lg py-2 text-[#fff3e8] transition-all duration-200 hover:bg-[#f4c985] hover:text-[#351507] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd071] focus-visible:ring-offset-2 focus-visible:ring-offset-[#351507]`}
           >
-            <LogOut size={16} className="text-slate-400" />
+            <LogOut
+              size={16}
+              className="text-[#ffd071] transition-colors group-hover:text-[#351507]"
+            />
 
             <AnimatePresence>
               {!sidebarCollapsed && (
@@ -608,7 +719,7 @@ function LayoutContent() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="mx-2 mb-3 p-2.5 rounded-xl bg-gradient-to-r from-[#1e5fa5]/80 to-[#2a7ac9]/60 border border-white/10 cursor-pointer"
+              className="mx-2 mb-1 rounded-xl border border-[#d99a31]/50 bg-gradient-to-r from-bakery-cocoa to-bakery-chocolate p-2.5"
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-white text-sm font-bold shadow-md flex-shrink-0">
@@ -619,7 +730,7 @@ function LayoutContent() {
                   <p className="font-semibold text-white text-[13px] truncate">
                     {displayName}
                   </p>
-                  <p className="text-[11px] text-sky-200/90 truncate">
+                  <p className="text-[11px] text-orange-100/85 truncate">
                     {user?.role || "Staff"}
                   </p>
                 </div>
@@ -627,26 +738,66 @@ function LayoutContent() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {!sidebarCollapsed && (
+          <div className="mx-auto flex h-[164px] w-full max-w-[194px] shrink-0 items-end justify-center overflow-hidden">
+            <img
+              src="/black-forest-cake.png"
+              alt="Black Forest cake with cherries on a plate"
+              className="h-full w-full object-contain"
+            />
+          </div>
+        )}
       </motion.aside>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden min-w-0">
         {/* Header */}
-        <header
-          className="h-14 flex items-center px-6 z-10 border-b border-slate-200/60"
-          style={{
-            background: "linear-gradient(90deg, #ffffff 0%, #f8fafc 100%)",
-          }}
-        >
+        <header className="min-h-[76px] flex items-center gap-3 border-b border-bakery-border bg-bakery-cream px-4 z-10 md:px-6">
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="mr-4 p-2 rounded-lg hover:bg-slate-100 transition-colors"
+            className="rounded-lg p-2 text-bakery-burgundy transition-colors hover:bg-bakery-peach"
           >
-            <Menu size={20} className="text-slate-600" />
+            <Menu size={20} className="text-bakery-burgundy" />
           </button>
 
           {/* Hide duplicate global title on Inventory Maintenance pages */}
-          {!isInventoryMaintenancePage && !isManagerDashboard && (
+          {isStockOutPage ? (
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <div className="flex shrink-0 flex-col items-center gap-1">
+                <FileText size={27} className="text-bakery-cocoa" />
+                <span className="h-[3px] w-8 rounded-full bg-bakery-cocoa" />
+              </div>
+              <div className="min-w-0">
+                <h1 className="whitespace-nowrap text-[20px] font-extrabold tracking-tight text-bakery-burgundy md:text-[26px]">
+                  Stock Out (Sales)
+                </h1>
+                <p className="hidden text-[12px] font-medium text-stone-700 sm:block">
+                  Record cake stock out for sales, orders, or dispatch.
+                </p>
+              </div>
+              <div className="ml-auto hidden max-w-[390px] flex-1 items-center gap-2 rounded-full border border-bakery-border bg-white px-4 py-2 shadow-[0_3px_12px_rgba(74,31,13,0.12)] md:flex">
+                <Search size={17} className="shrink-0 text-bakery-burgundy" />
+                <input
+                  aria-label="Search cakes, orders, or customers"
+                  placeholder="Search cake, order number, or customer..."
+                  className="w-full bg-transparent text-[12px] text-stone-700 outline-none placeholder:text-stone-500"
+                />
+              </div>
+              <button
+                type="button"
+                aria-label="Notifications"
+                className="relative ml-auto rounded-full bg-white p-2.5 text-bakery-burgundy shadow-[0_3px_12px_rgba(74,31,13,0.12)] md:ml-2"
+              >
+                <Bell size={18} />
+                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
+              </button>
+              <div className="hidden items-center gap-1 rounded-full bg-white p-2 text-bakery-burgundy shadow-[0_3px_12px_rgba(74,31,13,0.12)] sm:flex">
+                <User size={18} />
+                <ChevronDown size={14} />
+              </div>
+            </div>
+          ) : !isInventoryMaintenancePage && !isManagerDashboard && (
 
             <div className="flex-1 min-w-0">
               <AnimatePresence mode="wait">
@@ -677,11 +828,41 @@ function LayoutContent() {
             </div>
           )}
 
-          <div className="flex items-center gap-3 ml-6 flex-shrink-0"></div>
+          {!isStockOutPage && (
+            <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+              <div className="hidden max-w-[360px] flex-1 items-center gap-2 rounded-full border border-bakery-border bg-white px-4 py-2 shadow-[0_3px_12px_rgba(74,31,13,0.10)] md:flex">
+                <Search size={16} className="shrink-0 text-bakery-burgundy" />
+                <input
+                  aria-label="Search inventory"
+                  placeholder="Search products, orders, or customers..."
+                  className="w-full bg-transparent text-[12px] text-stone-700 outline-none placeholder:text-stone-500"
+                />
+              </div>
+              <button
+                type="button"
+                aria-label="Notifications"
+                onClick={() => navigate("/notifications")}
+                className="relative rounded-full bg-white p-2.5 text-bakery-burgundy shadow-[0_3px_12px_rgba(74,31,13,0.10)] transition hover:bg-bakery-peach"
+              >
+                <Bell size={18} />
+                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
+              </button>
+              <div className="flex items-center gap-1 rounded-full bg-white p-2.5 text-bakery-burgundy shadow-[0_3px_12px_rgba(74,31,13,0.10)]">
+                <User size={17} />
+                <ChevronDown size={14} />
+              </div>
+            </div>
+          )}
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-y-auto px-6 py-3">
+        <main className="flex-1 overflow-y-auto px-3 py-3 md:px-5">
+          <img
+            src="/black-forest-cake-decoration.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none fixed bottom-2 right-2 z-20 hidden h-20 w-28 object-contain opacity-[0.14] mix-blend-multiply md:block"
+          />
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname + location.search}

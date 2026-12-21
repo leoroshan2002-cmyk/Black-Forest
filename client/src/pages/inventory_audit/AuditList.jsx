@@ -76,7 +76,7 @@ const AuditList = () => {
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <ClipboardList size={23} className="text-[#1e5fa5]" />
+            <ClipboardList size={23} className="text-[#8f3908]" />
             <h1 className="text-xl font-bold text-slate-800">Audit List</h1>
           </div>
           <p className="mt-1 text-sm text-slate-500">Saved warehouse and cycle counts from the database.</p>
@@ -84,7 +84,7 @@ const AuditList = () => {
         <button
           type="button"
           onClick={() => navigate("/audit/create")}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#1e5fa5] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#8f3908] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
         >
           <Plus size={17} /> Create Count
         </button>

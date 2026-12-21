@@ -51,7 +51,7 @@ const defaultSettings = {
 
 const SectionHeading = ({ icon: Icon, title, description }) => (
   <div className="mb-5 flex items-start gap-3">
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#1e5fa5]">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#8f3908]">
       <Icon size={20} />
     </div>
     <div>
@@ -76,7 +76,7 @@ const SettingToggle = ({ title, description, checked, onChange }) => (
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-        checked ? "bg-[#1e5fa5]" : "bg-slate-300"
+        checked ? "bg-[#8f3908]" : "bg-slate-300"
       }`}
     >
       <span
@@ -150,7 +150,7 @@ const AuditSettings = () => {
   };
 
   const inputClass =
-    "mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1e5fa5] focus:ring-2 focus:ring-blue-100";
+    "mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#8f3908] focus:ring-2 focus:ring-blue-100";
 
   return (
     <div className="w-full min-w-0 space-y-5">
@@ -160,14 +160,14 @@ const AuditSettings = () => {
           <button
             type="button"
             onClick={() => navigate("/audit")}
-            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#1e5fa5]"
+            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#8f3908]"
           >
             <ArrowLeft size={16} />
             Back to Audit Dashboard
           </button>
 
           <div className="flex items-center gap-2">
-            <Settings size={23} className="text-[#1e5fa5]" />
+            <Settings size={23} className="text-[#8f3908]" />
             <h1 className="text-xl font-bold text-slate-800">
               Audit Settings
             </h1>
@@ -191,7 +191,7 @@ const AuditSettings = () => {
           <button
             type="button"
             onClick={saveSettings}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1e5fa5] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8f3908] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
           >
             <Save size={16} />
             Save Settings
@@ -492,7 +492,7 @@ const AuditSettings = () => {
         <button
           type="button"
           onClick={saveSettings}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1e5fa5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8f3908] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
         >
           <Save size={16} />
           Save Changes

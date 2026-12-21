@@ -28,8 +28,8 @@ import ProductDetailView from "../../components/stock_management/StockDetailView
 import AddStock from "../../components/stock_management/AddStock";
 import EditStock from "../../components/stock_management/EditStock";
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 import { productAPI } from "../../api";
 const ITEMS_PER_PAGE = 10;
 
@@ -154,7 +154,7 @@ const [warehouseLoading, setWarehouseLoading] = useState(false);
 
   XLSX.utils.book_append_sheet(workbook, worksheet, "Stock Report");
 
-  XLSX.writeFile(workbook, "Pearls_Stock_Report.xlsx");
+  XLSX.writeFile(workbook, "Black_Forest_Stock_Report.xlsx");
 };
 const exportPDF = () => {
   const doc = new jsPDF("landscape");
@@ -179,7 +179,7 @@ const exportPDF = () => {
   });
 
   doc.setFontSize(18);
-  doc.text("Pearls IT Hub - Stock Report", 14, 15);
+  doc.text("Black Forest Bakery & Cakes - Stock Report", 14, 15);
 
   doc.setFontSize(10);
   doc.text(`Generated: ${new Date().toLocaleDateString("en-IN")}`, 14, 22);
@@ -203,7 +203,7 @@ const exportPDF = () => {
     headStyles: { fillColor: [30, 95, 165] },
   });
 
-  doc.save("Pearls_Stock_Report.pdf");
+  doc.save("Black_Forest_Stock_Report.pdf");
 };
   useEffect(() => {
   const fetchWarehouses = async () => {
@@ -331,7 +331,7 @@ const filteredProducts = products.filter((product) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full py-32">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
   }
@@ -552,7 +552,7 @@ const filteredProducts = products.filter((product) => {
           >
             Reset
           </button>
-          <button className="px-6 py-2.5 rounded-lg bg-[#1e5fa5] text-white text-[13px] font-semibold hover:bg-[#0a57c4] transition-colors">
+          <button className="px-6 py-2.5 rounded-lg bg-[#8f3908] text-white text-[13px] font-semibold hover:bg-[#54200b] transition-colors">
             Search
           </button>
         </div>
@@ -568,7 +568,7 @@ const filteredProducts = products.filter((product) => {
               onClick={() => setSelectedTab(tab)}
               className={`pb-3 text-[13px] font-semibold transition-colors relative ${
                 selectedTab === tab
-                  ? "text-[#1e5fa5]"
+                  ? "text-[#8f3908]"
                   : "text-slate-500 hover:text-slate-700"
               }`}
             >
@@ -576,7 +576,7 @@ const filteredProducts = products.filter((product) => {
               {selectedTab === tab && (
                 <motion.div
                   layoutId="activeTab"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1e5fa5]"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8f3908]"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                 />
               )}
@@ -742,7 +742,7 @@ const filteredProducts = products.filter((product) => {
                 onClick={() => setCurrentPage(page)}
                 className={`w-8 h-8 rounded-lg text-[12px] font-semibold transition-all ${
                   currentPage === page
-                    ? "bg-[#1e5fa5] text-white"
+                    ? "bg-[#8f3908] text-white"
                     : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
                 }`}
               >

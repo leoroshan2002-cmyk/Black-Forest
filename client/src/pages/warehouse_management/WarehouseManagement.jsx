@@ -199,7 +199,7 @@ export default function WarehouseManagement() {
             <RefreshCw size={17} />
           </button>
           <button onClick={openAddForm}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1e5fa5] text-white text-sm font-semibold">
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#8f3908] text-white text-sm font-semibold">
             <Plus size={16} /> Add Warehouse
           </button>
         </div>
@@ -247,7 +247,7 @@ export default function WarehouseManagement() {
               Add your first warehouse to get started.
             </p>
             <button onClick={openAddForm}
-              className="mt-4 px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-sm">
+              className="mt-4 px-4 py-2 rounded-lg bg-[#8f3908] text-white text-sm">
               Add Warehouse
             </button>
           </div>
@@ -374,7 +374,7 @@ export default function WarehouseManagement() {
               <button type="button" onClick={() => setShowForm(false)}
                 className="px-4 py-2 rounded-lg border text-sm">Cancel</button>
               <button disabled={saving} type="submit"
-                className="px-5 py-2 rounded-lg bg-[#1e5fa5] text-white text-sm font-semibold disabled:opacity-50">
+                className="px-5 py-2 rounded-lg bg-[#8f3908] text-white text-sm font-semibold disabled:opacity-50">
                 {saving ? "Saving..." : editingId ? "Update Warehouse" : "Save Warehouse"}
               </button>
             </div>
@@ -389,7 +389,7 @@ export default function WarehouseManagement() {
               <h3 className="font-bold text-lg">Warehouse Details</h3>
               <button onClick={() => setSelectedWarehouse(null)}><X /></button>
             </div>
-            <h4 className="text-xl font-bold text-[#1e5fa5]">{selectedWarehouse.name}</h4>
+            <h4 className="text-xl font-bold text-[#8f3908]">{selectedWarehouse.name}</h4>
             {[
               ["Location", selectedWarehouse.location],
               ["Manager", selectedWarehouse.manager],

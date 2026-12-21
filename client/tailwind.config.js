@@ -1,4 +1,30 @@
 /** @type {import('tailwindcss').Config} */
+const bakeryScale = {
+  50: '#fff8f4',
+  100: '#fce8d8',
+  200: '#f5d0b5',
+  300: '#e7ae85',
+  400: '#d2834c',
+  500: '#b85b20',
+  600: '#8f3908',
+  700: '#71300c',
+  800: '#54200b',
+  900: '#351507',
+};
+
+const warmNeutralScale = {
+  50: '#fffaf7',
+  100: '#fff4ee',
+  200: '#eadfd8',
+  300: '#d8c8bd',
+  400: '#a38f83',
+  500: '#7a655a',
+  600: '#604d42',
+  700: '#48352b',
+  800: '#35231a',
+  900: '#26150d',
+};
+
 export default {
   content: [
     "./index.html",
@@ -7,18 +33,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-        }
+        bakery: {
+          ...bakeryScale,
+          espresso: '#351507',
+          chocolate: '#54200b',
+          cocoa: '#8f3908',
+          burgundy: '#55150f',
+          cream: '#fff8f4',
+          peach: '#fce8d8',
+          border: '#ead4c9',
+        },
+        primary: bakeryScale,
+        slate: warmNeutralScale,
+        gray: warmNeutralScale,
+        blue: bakeryScale,
+        indigo: bakeryScale,
+        violet: bakeryScale,
+        purple: bakeryScale,
+        sky: bakeryScale,
+        cyan: bakeryScale,
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',

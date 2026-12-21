@@ -87,7 +87,7 @@ const AuditDetails = () => {
     return (
       <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
         <p role="alert" className="text-sm text-red-700">{error || "Audit count not found."}</p>
-        <button type="button" onClick={() => navigate("/audit/list")} className="text-sm font-semibold text-[#1e5fa5]">
+        <button type="button" onClick={() => navigate("/audit/list")} className="text-sm font-semibold text-[#8f3908]">
           Back to audit list
         </button>
       </div>
@@ -105,12 +105,12 @@ const AuditDetails = () => {
   return (
     <div className="w-full min-w-0 space-y-5">
       <header>
-        <button type="button" onClick={() => navigate("/audit/list")} className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#1e5fa5]">
+        <button type="button" onClick={() => navigate("/audit/list")} className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#8f3908]">
           <ArrowLeft size={16} /> Back to Audit List
         </button>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-2">
-            <ClipboardList size={23} className="text-[#1e5fa5]" />
+            <ClipboardList size={23} className="text-[#8f3908]" />
             <div>
               <h1 className="text-xl font-bold text-slate-800">{count.referenceNo}</h1>
               <p className="mt-1 text-sm text-slate-500">
@@ -177,7 +177,7 @@ const AuditDetails = () => {
                           [productId]: event.target.value,
                         }))}
                         aria-label={`Physical quantity for ${item.product.name}`}
-                        className="h-10 w-36 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#1e5fa5] disabled:bg-slate-100"
+                        className="h-10 w-36 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#8f3908] disabled:bg-slate-100"
                       />
                     </td>
                     <td className="px-5 py-4 font-semibold text-slate-700">
@@ -208,7 +208,7 @@ const AuditDetails = () => {
             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
             Save progress
           </button>
-          <button type="button" disabled={saving || count.items.some((item) => quantities[item.product._id] === "" || quantities[item.product._id] === undefined)} onClick={() => save("Completed")} className="inline-flex items-center gap-2 rounded-lg bg-[#1e5fa5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85] disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" disabled={saving || count.items.some((item) => quantities[item.product._id] === "" || quantities[item.product._id] === undefined)} onClick={() => save("Completed")} className="inline-flex items-center gap-2 rounded-lg bg-[#8f3908] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85] disabled:cursor-not-allowed disabled:opacity-50">
             {saving ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
             Complete and reconcile
           </button>

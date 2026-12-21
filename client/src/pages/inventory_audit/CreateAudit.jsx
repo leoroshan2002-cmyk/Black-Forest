@@ -10,7 +10,7 @@ const localDate = () => {
 };
 
 const inputClass =
-  "mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1e5fa5] focus:ring-2 focus:ring-blue-100";
+  "mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#8f3908] focus:ring-2 focus:ring-blue-100";
 
 const CreateAudit = () => {
   const navigate = useNavigate();
@@ -97,12 +97,12 @@ const CreateAudit = () => {
         <button
           type="button"
           onClick={() => navigate("/audit")}
-          className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#1e5fa5]"
+          className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#8f3908]"
         >
           <ArrowLeft size={16} /> Back to Audit Dashboard
         </button>
         <div className="flex items-center gap-2">
-          <ClipboardList size={23} className="text-[#1e5fa5]" />
+          <ClipboardList size={23} className="text-[#8f3908]" />
           <h1 className="text-xl font-bold text-slate-800">Create Inventory Count</h1>
         </div>
         <p className="mt-1 text-sm text-slate-500">
@@ -204,14 +204,14 @@ const CreateAudit = () => {
               rows={3}
               value={form.notes}
               onChange={update("notes")}
-              className="mt-1.5 w-full rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-[#1e5fa5] focus:ring-2 focus:ring-blue-100"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-[#8f3908] focus:ring-2 focus:ring-blue-100"
               placeholder="Add notes for the count..."
             />
           </label>
         </section>
 
         <section className="flex gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-          <Package size={20} className="mt-0.5 shrink-0 text-[#1e5fa5]" />
+          <Package size={20} className="mt-0.5 shrink-0 text-[#8f3908]" />
           <p className="text-sm leading-6 text-slate-700">
             Creating the count does not change stock. It saves the expected quantity now; physical quantities are entered on the next screen. Completing the count reconciles stock and records any variance.
           </p>
@@ -224,7 +224,7 @@ const CreateAudit = () => {
           <button
             type="submit"
             disabled={saving || loadingReferences || warehouses.length === 0 || (form.type === "Cycle Count" && products.length === 0)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1e5fa5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#8f3908] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
             {saving ? "Creating..." : "Create Count"}

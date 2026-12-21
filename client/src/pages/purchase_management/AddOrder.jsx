@@ -192,7 +192,7 @@ export default function AddOrder() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors disabled:opacity-50"
           >
             {loading ? "Saving..." : "Save Order"}
           </button>
@@ -405,7 +405,7 @@ export default function AddOrder() {
             <button
               type="button"
               onClick={addItem}
-              className="px-3 py-1.5 rounded-lg bg-[#1e5fa5] text-white text-[11px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-1"
+              className="px-3 py-1.5 rounded-lg bg-[#8f3908] text-white text-[11px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-1"
             >
               <Plus size={12} />
               Add Item
@@ -626,7 +626,7 @@ export default function AddOrder() {
               </div>
               <div className="flex items-center justify-between border-t-2 border-slate-300 pt-3">
                 <span className="text-[13px] font-bold text-slate-900">Grand Total</span>
-                <span className="text-[14px] font-bold text-[#1e5fa5]">₹{totals.grandTotal.toLocaleString("en-IN")}</span>
+                <span className="text-[14px] font-bold text-[#8f3908]">₹{totals.grandTotal.toLocaleString("en-IN")}</span>
               </div>
             </div>
           </div>

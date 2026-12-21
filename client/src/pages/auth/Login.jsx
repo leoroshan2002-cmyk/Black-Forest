@@ -8,7 +8,6 @@ import {
   Lock,
   User,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -91,24 +90,23 @@ export default function Login() {
             transition={{ duration: 3, repeat: Infinity }}
             className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-8 shadow-2xl"
           >
-            <Sparkles size={40} />
+            <img src="/black-forest-mark.svg" alt="" className="h-16 w-16 rounded-xl" />
           </motion.div>
           <h1 className="text-5xl font-bold mb-6 leading-tight">
             Welcome Back to{" "}
-            <span className="text-primary-200">Inventory CRM</span>
+            <span className="text-primary-200">Black Forest</span>
           </h1>
           <p className="text-xl text-primary-100 mb-8 leading-relaxed">
-            Manage your products, customers, and orders with our powerful
-            all-in-one platform. Streamline your business operations today.
+            Bakery &amp; Cakes inventory, sales, and operations management.
           </p>
           <div className="flex gap-8">
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
               <p className="text-4xl font-bold mb-1">10K+</p>
-              <p className="text-primary-200 text-sm">Products Managed</p>
+              <p className="text-primary-200 text-sm">Bakery Products</p>
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
               <p className="text-4xl font-bold mb-1">5K+</p>
-              <p className="text-primary-200 text-sm">Happy Users</p>
+              <p className="text-primary-200 text-sm">Team Members</p>
             </div>
           </div>
         </motion.div>
@@ -130,9 +128,10 @@ export default function Login() {
               transition={{ duration: 2, repeat: Infinity }}
               className="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl flex items-center justify-center mx-auto text-white font-bold text-2xl shadow-xl shadow-primary-500/30 mb-4"
             >
-              I
+              <img src="/black-forest-mark.svg" alt="" className="h-12 w-12 rounded-xl" />
             </motion.div>
-            <h1 className="text-2xl font-bold text-slate-800">Inventory CRM</h1>
+            <h1 className="text-2xl font-bold text-slate-800">BLACK FOREST</h1>
+            <p className="mt-1 text-sm font-medium text-slate-500">Bakery &amp; Cakes</p>
           </motion.div>
 
           <motion.div variants={itemVariants}>

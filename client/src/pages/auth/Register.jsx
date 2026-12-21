@@ -85,10 +85,10 @@ export default function Register() {
             <Sparkles size={40} />
           </motion.div>
           <h1 className="text-5xl font-bold mb-6 leading-tight">
-            Start Your Journey with <span className="text-primary-200">Inventory CRM</span>
+            Start Your Journey with <span className="text-primary-200">Black Forest</span>
           </h1>
           <p className="text-xl text-primary-100 mb-8 leading-relaxed">
-            Create your account and unlock powerful tools to manage inventory, customers, and sales effortlessly.
+            Create your account to manage bakery inventory, customers, and sales.
           </p>
         </motion.div>
       </div>

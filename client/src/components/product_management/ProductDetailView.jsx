@@ -13,13 +13,13 @@ import {
 import ConfirmDialog from "../common/ConfirmDialog";
 import { productAPI } from "../../api";
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 
 const Section = ({ title, icon: Icon, children }) => (
   <div className="bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_4px_rgba(10,37,64,0.04)] p-5">
     <h3 className="text-[15px] font-extrabold text-slate-900 tracking-tight mb-4 flex items-center gap-2">
-      <Icon size={16} className="text-[#1e5fa5]" /> {title}
+      <Icon size={16} className="text-[#8f3908]" /> {title}
     </h3>
     {children}
   </div>
@@ -112,22 +112,22 @@ export default function ProductDetailView({
 <html><head><title>${p.name || "Product"}</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Inter',-apple-system,sans-serif; padding:20px; color:#1e293b; background:#f8fafc; }
-  h1 { font-size:20px; font-weight:800; color:#0f172a; margin-bottom:4px; }
-  .sku { font-size:12px; color:#64748b; margin-bottom:16px; }
+  body { font-family:'Inter',-apple-system,sans-serif; padding:20px; color:#35231a; background:#fff8f4; }
+  h1 { font-size:20px; font-weight:800; color:#26150d; margin-bottom:4px; }
+  .sku { font-size:12px; color:#7a655a; margin-bottom:16px; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .card { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:16px; }
-  .card h3 { font-size:14px; font-weight:700; color:#0f172a; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #f1f5f9; }
-  .row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #f8fafc; }
+  .card { background:#fff; border:1px solid #ead4c9; border-radius:8px; padding:16px; }
+  .card h3 { font-size:14px; font-weight:700; color:#26150d; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #fff4ee; }
+  .row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #fff8f4; }
   .row:last-child { border-bottom:none; }
-  .label { font-size:12px; color:#64748b; }
-  .value { font-size:12px; font-weight:600; color:#0f172a; }
+  .label { font-size:12px; color:#7a655a; }
+  .value { font-size:12px; font-weight:600; color:#26150d; }
   .badge { display:inline-flex; padding:2px 8px; border-radius:9999px; font-size:10px; font-weight:600; }
   .badge-green { background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; }
-  .badge-slate { background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0; }
+  .badge-slate { background:#fff4ee; color:#7a655a; border:1px solid #ead4c9; }
   .status-row { display:flex; gap:24px; padding:12px 0; }
   .status-item { display:flex; align-items:center; gap:8px; }
-  .status-label { font-size:12px; color:#64748b; }
+  .status-label { font-size:12px; color:#7a655a; }
   @media print { body { padding:10px; background:#fff; } .card { box-shadow:none; } }
 </style></head><body>
 <h1>${p.name || "Product"}</h1>

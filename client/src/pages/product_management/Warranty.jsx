@@ -20,8 +20,8 @@ import {
 } from "lucide-react";
 import WarrantyDetailView from "../../components/product_management/WarrantyDetailView";
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 const ITEMS_PER_PAGE = 10;
 
 const containerVariants = {
@@ -92,7 +92,7 @@ const Dropdown = ({ label, onChange, options }) => {
                 onChange(opt);
                 setOpen(false);
               }}
-              className="w-full text-left px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#0a57c4]/10 hover:text-[#1e5fa5] transition-colors"
+              className="w-full text-left px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#54200b]/10 hover:text-[#8f3908] transition-colors"
             >
               {opt}
             </button>
@@ -113,7 +113,7 @@ const Field = ({ label, children }) => (
 );
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 transition-all";
+  "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 transition-all";
 
 const warrantyStatusBadge = (status) => {
   const styles = {
@@ -357,7 +357,7 @@ export default function Warranty() {
   if (loading)
     return (
       <div className="flex items-center justify-center h-full py-32">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
 
@@ -462,7 +462,7 @@ export default function Warranty() {
                 .join("");
               printWindow.document
                 .write(`<html><head><title>Warranty Report</title>
-                <style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:12px}th{background:#1e5fa5;color:white}tr:nth-child(even){background:#f9f9f9}h1{color:#1e5fa5}</style></head>
+                <style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:12px}th{background:#8f3908;color:white}tr:nth-child(even){background:#f9f9f9}h1{color:#8f3908}</style></head>
                 <body><h1>Warranty Report</h1><p>Date: ${new Date().toLocaleDateString()}</p>
                 <table><thead><tr><th>#</th><th>Product Name</th><th>Serial No</th><th>Customer</th><th>Purchase Date</th><th>Expiry Date</th><th>Status</th></tr></thead>
                 <tbody>${rows}</tbody></table></body></html>`);
@@ -630,7 +630,7 @@ export default function Warranty() {
                     ).padStart(2, "0")}
                   </td>
                   <td className="px-3 py-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#0a57c4]/10 to-[#1e5fa5]/15 border border-[#1e5fa5]/10 flex items-center justify-center text-[#1e5fa5]">
+                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#54200b]/10 to-[#8f3908]/15 border border-[#8f3908]/10 flex items-center justify-center text-[#8f3908]">
                       <Box size={16} />
                     </div>
                   </td>

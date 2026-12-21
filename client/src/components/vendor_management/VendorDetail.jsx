@@ -121,7 +121,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
             {activeTab === "overview" && (
               <button
                 onClick={() => onEdit && onEdit(vendor)}
-                className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-2"
               >
                 <Edit3 size={14} />
                 Edit Product
@@ -151,7 +151,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
           onClick={() => setActiveTab("overview")}
           className={`px-4 py-2 text-[13px] font-semibold transition-colors ${
             activeTab === "overview"
-              ? "text-[#1e5fa5] border-b-2 border-[#1e5fa5]"
+              ? "text-[#8f3908] border-b-2 border-[#8f3908]"
               : "text-slate-500 hover:text-slate-700"
           }`}
         >
@@ -161,7 +161,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
           onClick={() => setActiveTab("products")}
           className={`px-4 py-2 text-[13px] font-semibold transition-colors ${
             activeTab === "products"
-              ? "text-[#1e5fa5] border-b-2 border-[#1e5fa5]"
+              ? "text-[#8f3908] border-b-2 border-[#8f3908]"
               : "text-slate-500 hover:text-slate-700"
           }`}
         >
@@ -389,7 +389,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
                   value={searchProduct}
                   onChange={(e) => setSearchProduct(e.target.value)}
                   placeholder="Name, SKU"
-                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                 />
               </div>
               <div>
@@ -399,7 +399,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
                 <select
                   value={searchSubCategory}
                   onChange={(e) => setSearchSubCategory(e.target.value)}
-                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                 >
                   <option value="">All</option>
                   <option value="Laptops">Laptops</option>
@@ -415,7 +415,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
                 <select
                   value={searchBrand}
                   onChange={(e) => setSearchBrand(e.target.value)}
-                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                 >
                   <option value="">All</option>
                   <option value="Dell">Dell</option>
@@ -432,7 +432,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
                   type="date"
                   value={searchDate}
                   onChange={(e) => setSearchDate(e.target.value)}
-                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                  className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                 />
               </div>
               <div className="flex items-center gap-2">
@@ -445,7 +445,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
                 </button>
                 <button
                   onClick={handleSearch}
-                  className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-2"
+                  className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-2"
                 >
                   <Search size={14} />
                   Search
@@ -464,7 +464,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
 
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-4 border-[#1e5fa5] border-t-transparent" />
+                <div className="animate-spin rounded-full h-8 w-8 border-4 border-[#8f3908] border-t-transparent" />
               </div>
             ) : (
               <>
@@ -565,7 +565,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
                 <div className="px-4 py-3 border-t border-slate-200 flex items-center justify-between">
                   <p className="text-[12px] font-semibold text-slate-500">
                     Showing{" "}
-                    <span className="text-[#1e5fa5]">
+                    <span className="text-[#8f3908]">
                       {allItems.length > 0
                         ? (currentPage - 1) * ITEMS_PER_PAGE + 1
                         : 0}
@@ -625,7 +625,7 @@ export default function VendorDetail({ vendor, onBack, onEdit, onDelete }) {
                             onClick={() => setCurrentPage(i)}
                             className={`w-8 h-8 rounded-lg text-[11px] font-semibold transition-all ${
                               currentPage === i
-                                ? "bg-[#1e5fa5] text-white"
+                                ? "bg-[#8f3908] text-white"
                                 : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
                             }`}
                           >

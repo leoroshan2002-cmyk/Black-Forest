@@ -31,7 +31,7 @@ import {
 } from "recharts";
 import { analyticsAPI } from "../../api";
 
-const COLORS = ["#2563eb", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#06b6d4"];
+const COLORS = ["#8f3908", "#10b981", "#f59e0b", "#b85b20", "#ec4899", "#06b6d4"];
 
 const currency = (value) =>
   new Intl.NumberFormat("en-IN", {
@@ -281,7 +281,7 @@ export default function Reports() {
 
   const exportCsv = () => {
     const rows = [
-      ["Pearls IT Hub - Reports & Analytics"],
+      ["Black Forest Bakery & Cakes - Reports & Analytics"],
       ["Report period", startDate || "All time", endDate || "Today"],
       [],
       ["Inventory Overview"],
@@ -337,7 +337,7 @@ export default function Reports() {
   if (loading) {
     return (
       <div className="flex min-h-[420px] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
   }
@@ -388,7 +388,7 @@ export default function Reports() {
           <button
             onClick={loadReports}
             disabled={refreshing}
-            className="inline-flex h-[38px] items-center gap-2 rounded-lg bg-[#1e5fa5] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#174d87] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-[38px] items-center gap-2 rounded-lg bg-[#8f3908] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#174d87] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
             Apply
@@ -489,7 +489,7 @@ export default function Reports() {
             <div className="h-[280px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={movementChart.data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid stroke="#ead4c9" strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={(value) => value.slice(5)} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
@@ -568,12 +568,12 @@ export default function Reports() {
             <div className="h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={warehouseData} margin={{ top: 8, right: 8, left: -18, bottom: 8 }}>
-                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid stroke="#ead4c9" strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="totalStock" name="Stock Units" fill="#2563eb" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="totalStock" name="Stock Units" fill="#8f3908" radius={[5, 5, 0, 0]} />
                   <Bar dataKey="productCount" name="Product Records" fill="#10b981" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -591,7 +591,7 @@ export default function Reports() {
             <div className="h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={purchaseStatusData} margin={{ top: 8, right: 72, left: -18, bottom: 8 }}>
-                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid stroke="#ead4c9" strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                   <YAxis yAxisId="orders" tick={{ fontSize: 10 }} />
                   <YAxis
@@ -603,7 +603,7 @@ export default function Reports() {
                   />
                   <Tooltip formatter={(value, name) => [name === "Purchase Amount" ? currency(value) : number(value), name]} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar yAxisId="orders" dataKey="orders" name="Orders" fill="#2563eb" radius={[5, 5, 0, 0]} />
+                  <Bar yAxisId="orders" dataKey="orders" name="Orders" fill="#8f3908" radius={[5, 5, 0, 0]} />
                   <Bar yAxisId="amount" dataKey="amount" name="Purchase Amount" fill="#10b981" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

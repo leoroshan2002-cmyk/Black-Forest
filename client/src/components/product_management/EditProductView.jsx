@@ -3,11 +3,11 @@ import { ArrowLeft, Save } from "lucide-react";
 import { SingleImageUpload, GalleryImageUpload } from "../common/ImageUploader";
 import { productAPI } from "../../api";
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 focus:bg-white transition-all";
+  "w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 focus:bg-white transition-all";
 const selectCls = `${inputCls} appearance-none pr-8 cursor-pointer`;
 
 const Field = ({ label, required, children }) => (
@@ -896,7 +896,7 @@ setTimeout(() => {
                       value="Active"
                       checked={form.productStatus === "Active"}
                       onChange={handleRadio("productStatus", "Active")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">Active</span>
                   </label>
@@ -907,7 +907,7 @@ setTimeout(() => {
                       value="Inactive"
                       checked={form.productStatus === "Inactive"}
                       onChange={handleRadio("productStatus", "Inactive")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">Inactive</span>
                   </label>
@@ -923,7 +923,7 @@ setTimeout(() => {
                       value="Yes"
                       checked={form.publishOnStore === "Yes"}
                       onChange={handleRadio("publishOnStore", "Yes")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">Yes</span>
                   </label>
@@ -934,7 +934,7 @@ setTimeout(() => {
                       value="No"
                       checked={form.publishOnStore === "No"}
                       onChange={handleRadio("publishOnStore", "No")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">No</span>
                   </label>
@@ -950,7 +950,7 @@ setTimeout(() => {
                       value="Yes"
                       checked={form.allowPurchase === "Yes"}
                       onChange={handleRadio("allowPurchase", "Yes")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">Yes</span>
                   </label>
@@ -961,7 +961,7 @@ setTimeout(() => {
                       value="No"
                       checked={form.allowPurchase === "No"}
                       onChange={handleRadio("allowPurchase", "No")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">No</span>
                   </label>
@@ -977,7 +977,7 @@ setTimeout(() => {
                       value="Yes"
                       checked={form.allowSales === "Yes"}
                       onChange={handleRadio("allowSales", "Yes")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">Yes</span>
                   </label>
@@ -988,7 +988,7 @@ setTimeout(() => {
                       value="No"
                       checked={form.allowSales === "No"}
                       onChange={handleRadio("allowSales", "No")}
-                      className="w-3.5 h-3.5 text-[#1e5fa5] border-slate-300 focus:ring-[#1e5fa5]"
+                      className="w-3.5 h-3.5 text-[#8f3908] border-slate-300 focus:ring-[#8f3908]"
                     />
                     <span className="text-sm font-medium text-slate-700">No</span>
                   </label>
@@ -1034,7 +1034,7 @@ setTimeout(() => {
                 type="submit"
                 form="editProductForm"
                 disabled={saving}
-                className="rounded-lg bg-[#1e5fa5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174b85] disabled:opacity-50"
+                className="rounded-lg bg-[#8f3908] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174b85] disabled:opacity-50"
               >
                 {saving ? "Saving..." : "Save & Exit"}
               </button>

@@ -64,7 +64,7 @@ const AuditTable = ({
           </p>
         </div>
 
-        <span className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-[#1e5fa5]">
+        <span className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-[#8f3908]">
           {total} Records
         </span>
       </div>
@@ -104,7 +104,7 @@ const AuditTable = ({
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="font-semibold text-[#1e5fa5]">
+                      <span className="font-semibold text-[#8f3908]">
                         {audit.id || audit.auditId || "N/A"}
                       </span>
                     </td>
@@ -123,7 +123,7 @@ const AuditTable = ({
 
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#1e5fa5]">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#8f3908]">
                           {audit.initials ||
                             (audit.auditedBy || "NA")
                               .split(" ")
@@ -156,7 +156,7 @@ const AuditTable = ({
                           type="button"
                           title="View Audit"
                           onClick={() => onViewAudit?.(audit)}
-                          className="rounded-md p-2 text-slate-500 hover:bg-blue-50 hover:text-[#1e5fa5]"
+                          className="rounded-md p-2 text-slate-500 hover:bg-blue-50 hover:text-[#8f3908]"
                         >
                           <Eye size={17} />
                         </button>
@@ -201,7 +201,7 @@ const AuditTable = ({
             <ChevronLeft size={17} />
           </button>
 
-          <span className="rounded-lg bg-[#1e5fa5] px-3.5 py-2 text-xs font-semibold text-white">
+          <span className="rounded-lg bg-[#8f3908] px-3.5 py-2 text-xs font-semibold text-white">
             {page} / {Math.max(1, totalPages)}
           </span>
 

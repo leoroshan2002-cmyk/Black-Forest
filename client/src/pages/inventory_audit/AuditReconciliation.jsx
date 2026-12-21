@@ -237,14 +237,14 @@ const AuditReconciliation = () => {
   };
 
   const inputClass =
-    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#1e5fa5] focus:ring-2 focus:ring-blue-100";
+    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#8f3908] focus:ring-2 focus:ring-blue-100";
 
   const statCards = [
     {
       label: "Total Products",
       value: summary.total,
       icon: Package,
-      color: "bg-blue-50 text-[#1e5fa5]",
+      color: "bg-blue-50 text-[#8f3908]",
     },
     {
       label: "Counted Products",
@@ -275,14 +275,14 @@ const AuditReconciliation = () => {
           <button
             type="button"
             onClick={() => navigate("/audit")}
-            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#1e5fa5]"
+            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#8f3908]"
           >
             <ArrowLeft size={16} />
             Back to Audit Dashboard
           </button>
 
           <div className="flex items-center gap-2">
-            <Scale size={23} className="text-[#1e5fa5]" />
+            <Scale size={23} className="text-[#8f3908]" />
             <h1 className="text-xl font-bold text-slate-800">
               Stock Reconciliation
             </h1>
@@ -306,7 +306,7 @@ const AuditReconciliation = () => {
       {/* Audit Selection */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center gap-2">
-          <ClipboardList size={19} className="text-[#1e5fa5]" />
+          <ClipboardList size={19} className="text-[#8f3908]" />
           <h2 className="text-base font-bold text-slate-800">
             Select Audit
           </h2>
@@ -415,7 +415,7 @@ const AuditReconciliation = () => {
         </div>
 
         <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#1e5fa5]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#8f3908]">
             Net Variance
           </p>
           <p className="mt-2 text-2xl font-bold text-slate-800">
@@ -446,7 +446,7 @@ const AuditReconciliation = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search product..."
-              className="h-10 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-sm outline-none focus:border-[#1e5fa5] sm:w-56"
+              className="h-10 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-sm outline-none focus:border-[#8f3908] sm:w-56"
             />
           </div>
         </div>
@@ -503,7 +503,7 @@ const AuditReconciliation = () => {
                           onChange={(e) =>
                             updatePhysicalQty(product.id, e.target.value)
                           }
-                          className="h-9 w-28 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#1e5fa5]"
+                          className="h-9 w-28 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#8f3908]"
                         />
                       </td>
 
@@ -551,7 +551,7 @@ const AuditReconciliation = () => {
                             updateProductRemarks(product.id, e.target.value)
                           }
                           placeholder="Add remarks..."
-                          className="h-9 w-36 rounded-lg border border-slate-200 px-3 text-xs outline-none focus:border-[#1e5fa5]"
+                          className="h-9 w-36 rounded-lg border border-slate-200 px-3 text-xs outline-none focus:border-[#8f3908]"
                         />
                       </td>
                     </tr>
@@ -584,7 +584,7 @@ const AuditReconciliation = () => {
       {/* Remarks */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-3 flex items-center gap-2">
-          <FileText size={19} className="text-[#1e5fa5]" />
+          <FileText size={19} className="text-[#8f3908]" />
           <h2 className="text-base font-bold text-slate-800">
             Reconciliation Remarks
           </h2>
@@ -598,7 +598,7 @@ const AuditReconciliation = () => {
           }}
           rows={4}
           placeholder="Explain stock discrepancies, verification findings and supporting observations..."
-          className="w-full resize-none rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-[#1e5fa5] focus:ring-2 focus:ring-blue-100"
+          className="w-full resize-none rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-[#8f3908] focus:ring-2 focus:ring-blue-100"
         />
       </div>
 
@@ -643,7 +643,7 @@ const AuditReconciliation = () => {
             type="button"
             onClick={submitForApproval}
             disabled={submitted}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1e5fa5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8f3908] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Send size={16} />
             Submit for Approval

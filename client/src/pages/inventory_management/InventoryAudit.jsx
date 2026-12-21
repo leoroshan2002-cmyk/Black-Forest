@@ -136,7 +136,7 @@ export default function InventoryAudit() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-blue-50 p-2 text-[#1e5fa5]">
+            <div className="rounded-lg bg-blue-50 p-2 text-[#8f3908]">
               <ClipboardList size={22} />
             </div>
             <h1 className="text-2xl font-bold text-slate-800">
@@ -150,7 +150,7 @@ export default function InventoryAudit() {
 
         <button
           onClick={createAudit}
-          className="flex items-center justify-center gap-2 rounded-lg bg-[#1e5fa5] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#174b85]"
+          className="flex items-center justify-center gap-2 rounded-lg bg-[#8f3908] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#174b85]"
         >
           <Plus size={18} /> Create New Audit
         </button>
@@ -182,7 +182,7 @@ export default function InventoryAudit() {
               Manage and monitor your inventory audits
             </p>
           </div>
-          <span className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-[#1e5fa5]">
+          <span className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-[#8f3908]">
             {filtered.length} Records
           </span>
         </div>
@@ -195,7 +195,7 @@ export default function InventoryAudit() {
               onClick={() => setActiveTab(tab.label)}
               className={`rounded-t-lg border-b-2 px-4 py-3 text-sm font-medium transition ${
                 activeTab === tab.label
-                  ? "border-[#1e5fa5] text-[#1e5fa5]"
+                  ? "border-[#8f3908] text-[#8f3908]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -215,12 +215,12 @@ export default function InventoryAudit() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search audit ID, warehouse or auditor..."
-              className="w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3 text-sm outline-none focus:border-[#1e5fa5]"
+              className="w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3 text-sm outline-none focus:border-[#8f3908]"
             />
           </div>
 
           <select value={warehouse} onChange={e => setWarehouse(e.target.value)}
-            className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-[#1e5fa5]">
+            className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-[#8f3908]">
             <option value="All">All Warehouses</option>
             {[...new Set(audits.map(a => a.warehouse))].map(w =>
               <option key={w} value={w}>{w}</option>
@@ -228,7 +228,7 @@ export default function InventoryAudit() {
           </select>
 
           <select value={type} onChange={e => setType(e.target.value)}
-            className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-[#1e5fa5]">
+            className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-[#8f3908]">
             <option value="All">All Audit Types</option>
             <option>Full Audit</option>
             <option>Cycle Count</option>
@@ -261,13 +261,13 @@ export default function InventoryAudit() {
             <tbody className="divide-y divide-slate-100">
               {filtered.map(a => (
                 <tr key={a.id} className="transition hover:bg-blue-50/40">
-                  <td className="px-5 py-4 font-semibold text-[#1e5fa5]">{a.id}</td>
+                  <td className="px-5 py-4 font-semibold text-[#8f3908]">{a.id}</td>
                   <td className="px-5 py-4 text-slate-700">{a.type}</td>
                   <td className="px-5 py-4 text-slate-600">{a.warehouse}</td>
                   <td className="whitespace-nowrap px-5 py-4 text-slate-600">{a.date}</td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-[#1e5fa5]">{a.initials}</span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-[#8f3908]">{a.initials}</span>
                       <span className="text-slate-700">{a.auditor}</span>
                     </div>
                   </td>
@@ -282,7 +282,7 @@ export default function InventoryAudit() {
                   </td>
                   <td className="px-5 py-4">
                     <button onClick={() => setSelectedAudit(a)}
-                      className="rounded-lg p-2 text-slate-500 hover:bg-blue-50 hover:text-[#1e5fa5]"
+                      className="rounded-lg p-2 text-slate-500 hover:bg-blue-50 hover:text-[#8f3908]"
                       title="View audit">
                       <Eye size={17} />
                     </button>
@@ -328,7 +328,7 @@ export default function InventoryAudit() {
               {a.variance > 0 ? "+" : ""}{a.variance} Qty
             </span>
             <button onClick={() => setSelectedAudit(a)}
-              className="text-sm font-semibold text-[#1e5fa5] hover:underline">
+              className="text-sm font-semibold text-[#8f3908] hover:underline">
               Review
             </button>
           </div>
@@ -341,7 +341,7 @@ export default function InventoryAudit() {
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase text-[#1e5fa5]">Audit Details</p>
+                <p className="text-xs font-semibold uppercase text-[#8f3908]">Audit Details</p>
                 <h2 className="mt-1 text-xl font-bold text-slate-800">{selectedAudit.id}</h2>
               </div>
               <button onClick={() => setSelectedAudit(null)}
@@ -373,7 +373,7 @@ export default function InventoryAudit() {
               <div className="flex gap-2">
                 {selectedAudit.status !== "Completed" && (
                   <button onClick={() => updateStatus(selectedAudit.id, "Completed")}
-                    className="rounded-lg bg-[#1e5fa5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174b85]">
+                    className="rounded-lg bg-[#8f3908] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174b85]">
                     Mark Completed
                   </button>
                 )}

@@ -72,16 +72,16 @@ export function SingleImageUpload({ value, onChange, label = "Product Image" }) 
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
           className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
-            dragOver ? "border-[#1e5fa5] bg-[#1e5fa5]/5" : "border-slate-300 hover:border-[#1e5fa5]/50 bg-slate-50/50"
+            dragOver ? "border-[#8f3908] bg-[#8f3908]/5" : "border-slate-300 hover:border-[#8f3908]/50 bg-slate-50/50"
           }`}
         >
           {uploading ? (
-            <div className="animate-spin rounded-full h-8 w-8 border-3 border-[#1e5fa5] border-t-transparent mx-auto" />
+            <div className="animate-spin rounded-full h-8 w-8 border-3 border-[#8f3908] border-t-transparent mx-auto" />
           ) : (
             <>
               <Upload size={32} className="text-slate-400 mx-auto mb-2" />
               <p className="text-[13px] text-slate-500 font-medium">
-                Drag & drop or <span className="text-[#1e5fa5] font-semibold">click to upload</span>
+                Drag & drop or <span className="text-[#8f3908] font-semibold">click to upload</span>
               </p>
               <p className="text-[11px] text-slate-400 mt-1">JPG, PNG, WebP (max 5MB)</p>
             </>
@@ -171,16 +171,16 @@ export function GalleryImageUpload({ value = [], onChange, label = "Gallery Imag
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
         className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
-          dragOver ? "border-[#1e5fa5] bg-[#1e5fa5]/5" : "border-slate-300 hover:border-[#1e5fa5]/50 bg-slate-50/50"
+          dragOver ? "border-[#8f3908] bg-[#8f3908]/5" : "border-slate-300 hover:border-[#8f3908]/50 bg-slate-50/50"
         }`}
       >
         {uploading ? (
-          <div className="animate-spin rounded-full h-6 w-6 border-3 border-[#1e5fa5] border-t-transparent mx-auto" />
+          <div className="animate-spin rounded-full h-6 w-6 border-3 border-[#8f3908] border-t-transparent mx-auto" />
         ) : (
           <>
             <ImageIcon size={24} className="text-slate-400 mx-auto mb-1" />
             <p className="text-[12px] text-slate-500 font-medium">
-              Click or drag to add more <span className="text-[#1e5fa5] font-semibold">images</span>
+              Click or drag to add more <span className="text-[#8f3908] font-semibold">images</span>
             </p>
           </>
         )}

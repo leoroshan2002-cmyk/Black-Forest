@@ -4,11 +4,11 @@ import { Save, ArrowLeft } from "lucide-react";
 import { SingleImageUpload, GalleryImageUpload } from "../common/ImageUploader";
 import { productAPI } from "../../api";
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 focus:bg-white transition-all";
+  "w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 focus:bg-white transition-all";
 const selectCls = `${inputCls} appearance-none pr-8 cursor-pointer`;
 
 const Field = ({ label, required, children }) => (
@@ -222,7 +222,7 @@ galleryImages: form.galleryImages || [],
     type="submit"
     form="addProductForm"
     disabled={loading}
-    className="flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-[#1e5fa5] text-white text-sm font-semibold shadow-sm hover:bg-[#174b85] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+    className="flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-[#8f3908] text-white text-sm font-semibold shadow-sm hover:bg-[#174b85] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
   >
     {loading ? (
       <>
@@ -906,7 +906,7 @@ galleryImages: form.galleryImages || [],
           }
           className={`relative w-10 h-5 rounded-full transition-colors ${
             form.publishOnStore === "Yes"
-              ? "bg-[#1e5fa5]"
+              ? "bg-[#8f3908]"
               : "bg-slate-300"
           }`}
         >
@@ -944,7 +944,7 @@ galleryImages: form.galleryImages || [],
           }
           className={`relative w-10 h-5 rounded-full transition-colors ${
             form.allowPurchase === "Yes"
-              ? "bg-[#1e5fa5]"
+              ? "bg-[#8f3908]"
               : "bg-slate-300"
           }`}
         >
@@ -982,7 +982,7 @@ galleryImages: form.galleryImages || [],
           }
           className={`relative w-10 h-5 rounded-full transition-colors ${
             form.allowSales === "Yes"
-              ? "bg-[#1e5fa5]"
+              ? "bg-[#8f3908]"
               : "bg-slate-300"
           }`}
         >
@@ -1035,7 +1035,7 @@ galleryImages: form.galleryImages || [],
                 type="submit"
                 form="addProductForm"
                 disabled={loading}
-                className="rounded-lg bg-[#1e5fa5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174b85] disabled:opacity-50"
+                className="rounded-lg bg-[#8f3908] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174b85] disabled:opacity-50"
               >
                 {loading ? "Saving..." : "Save & Exit"}
               </button>

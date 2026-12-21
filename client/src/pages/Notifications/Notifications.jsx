@@ -492,7 +492,7 @@ export default function Notifications() {
 
         {/* FOOTER */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4 text-xs text-slate-400">
-          <p>Pearls IT Hub · Inventory Management System</p>
+          <p>Black Forest Bakery &amp; Cakes · Inventory Management System</p>
           <p className="flex items-center gap-1">
             <Clock size={13} />
             Notification Center

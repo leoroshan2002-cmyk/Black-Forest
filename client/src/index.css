@@ -14,7 +14,8 @@ html, body, #root {
 }
 
 body {
-  @apply bg-slate-50;
+  background-color: #fff8f4;
+  color: #1c1917;
 }
 
 @layer components {
@@ -81,16 +82,16 @@ body {
 /* User & Role Management modal fields */
 .modal-input {
   width: 100%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #ead4c9;
   border-radius: 0.75rem;
   background: #fff;
   padding: 0.65rem 0.8rem;
-  color: #1e293b;
+  color: #35231a;
   font-size: 0.875rem;
   outline: none;
   transition: border-color .2s, box-shadow .2s;
 }
 .modal-input:focus {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, .12);
+  border-color: #8f3908;
+  box-shadow: 0 0 0 3px rgba(143, 57, 8, .12);
 }

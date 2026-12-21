@@ -165,7 +165,7 @@ const AuditApproval = () => {
       title: "Total Requests",
       value: approvals.length,
       icon: ClipboardList,
-      color: "bg-blue-50 text-[#1e5fa5]",
+      color: "bg-blue-50 text-[#8f3908]",
     },
     {
       title: "Pending Approval",
@@ -194,7 +194,7 @@ const AuditApproval = () => {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <ShieldCheck size={23} className="text-[#1e5fa5]" />
+            <ShieldCheck size={23} className="text-[#8f3908]" />
             <h1 className="text-xl font-bold text-slate-800">
               Audit Approval
             </h1>
@@ -245,7 +245,7 @@ const AuditApproval = () => {
 
       {/* Approval Notice */}
       <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-        <ShieldCheck className="mt-0.5 shrink-0 text-[#1e5fa5]" size={21} />
+        <ShieldCheck className="mt-0.5 shrink-0 text-[#8f3908]" size={21} />
 
         <div>
           <h3 className="text-sm font-bold text-slate-800">
@@ -284,14 +284,14 @@ const AuditApproval = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search audit..."
-                className="h-10 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-sm outline-none focus:border-[#1e5fa5] sm:w-56"
+                className="h-10 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-sm outline-none focus:border-[#8f3908] sm:w-56"
               />
             </div>
 
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#1e5fa5]"
+              className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-[#8f3908]"
             >
               <option value="All">All Status</option>
               <option value="Pending">Pending</option>
@@ -325,7 +325,7 @@ const AuditApproval = () => {
                     key={item.id}
                     className="transition hover:bg-blue-50/40"
                   >
-                    <td className="px-5 py-4 font-semibold text-[#1e5fa5]">
+                    <td className="px-5 py-4 font-semibold text-[#8f3908]">
                       {item.id}
                     </td>
 
@@ -378,7 +378,7 @@ const AuditApproval = () => {
                             setSelectedAudit(item);
                             setRemarks("");
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-[#1e5fa5] hover:bg-blue-50 hover:text-[#1e5fa5]"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-[#8f3908] hover:bg-blue-50 hover:text-[#8f3908]"
                         >
                           <Eye size={15} />
                           Review
@@ -524,7 +524,7 @@ const AuditApproval = () => {
                   placeholder="Enter approval or rejection remarks..."
                   rows={3}
                   disabled={selectedAudit.status !== "Pending"}
-                  className="w-full resize-none rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-[#1e5fa5] disabled:bg-slate-50"
+                  className="w-full resize-none rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-[#8f3908] disabled:bg-slate-50"
                 />
               </div>
             </div>
@@ -557,7 +557,7 @@ const AuditApproval = () => {
                     onClick={() =>
                       handleApproval(selectedAudit.id, "Approved")
                     }
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#1e5fa5] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#8f3908] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
                   >
                     <Check size={16} />
                     Approve Audit

@@ -115,7 +115,7 @@ export default function Vendors() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full py-32">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
   }
@@ -131,7 +131,7 @@ export default function Vendors() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setView("add")}
-            className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-2"
+            className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-2"
           >
             <Plus size={14} />
             Add Vendor
@@ -199,7 +199,7 @@ export default function Vendors() {
               value={searchName}
               onChange={(e) => setSearchName(e.target.value)}
               placeholder="Enter name to search"
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             />
           </div>
           <div>
@@ -211,7 +211,7 @@ export default function Vendors() {
               value={searchGSTIN}
               onChange={(e) => setSearchGSTIN(e.target.value)}
               placeholder="Enter GSTIN"
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -224,7 +224,7 @@ export default function Vendors() {
             </button>
             <button
               onClick={handleSearch}
-              className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-2"
+              className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-2"
             >
               <Search size={14} />
               Search
@@ -350,7 +350,7 @@ export default function Vendors() {
         <div className="px-4 py-3 border-t border-slate-200 flex items-center justify-between">
           <p className="text-[12px] font-semibold text-slate-500">
             Showing{" "}
-            <span className="text-[#1e5fa5]">
+            <span className="text-[#8f3908]">
               {vendors.length > 0
                 ? (currentPage - 1) * ITEMS_PER_PAGE + 1
                 : 0}
@@ -401,7 +401,7 @@ export default function Vendors() {
                     onClick={() => setCurrentPage(i)}
                     className={`w-8 h-8 rounded-lg text-[11px] font-semibold transition-all ${
                       currentPage === i
-                        ? "bg-[#1e5fa5] text-white"
+                        ? "bg-[#8f3908] text-white"
                         : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
                     }`}
                   >

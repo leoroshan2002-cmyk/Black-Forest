@@ -271,7 +271,7 @@ const AuditReports = () => {
   ];
 
   const inputClass =
-    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1e5fa5] focus:ring-2 focus:ring-blue-100";
+    "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#8f3908] focus:ring-2 focus:ring-blue-100";
 
   return (
     <div className="w-full min-w-0 space-y-5">
@@ -281,14 +281,14 @@ const AuditReports = () => {
           <button
             type="button"
             onClick={() => navigate("/audit")}
-            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#1e5fa5]"
+            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#8f3908]"
           >
             <ArrowLeft size={16} />
             Back to Audit Dashboard
           </button>
 
           <div className="flex items-center gap-2">
-            <BarChart3 size={23} className="text-[#1e5fa5]" />
+            <BarChart3 size={23} className="text-[#8f3908]" />
             <h1 className="text-xl font-bold text-slate-800">
               Audit Reports & Analytics
             </h1>
@@ -302,7 +302,7 @@ const AuditReports = () => {
         <button
           type="button"
           onClick={exportCSV}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1e5fa5] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8f3908] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174b85]"
         >
           <Download size={17} />
           Export CSV
@@ -316,7 +316,7 @@ const AuditReports = () => {
           <button
             type="button"
             onClick={clearFilters}
-            className="text-sm font-semibold text-[#1e5fa5] hover:underline"
+            className="text-sm font-semibold text-[#8f3908] hover:underline"
           >
             Clear filters
           </button>
@@ -432,7 +432,7 @@ const AuditReports = () => {
 
           <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full rounded-full bg-[#1e5fa5] transition-all"
+              className="h-full rounded-full bg-[#8f3908] transition-all"
               style={{ width: `${accuracy}%` }}
             />
           </div>
@@ -475,7 +475,7 @@ const AuditReports = () => {
       {/* Warehouse Summary */}
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-4">
-          <Warehouse size={19} className="text-[#1e5fa5]" />
+          <Warehouse size={19} className="text-[#8f3908]" />
           <div>
             <h2 className="font-bold text-slate-800">
               Warehouse-wise Performance
@@ -529,7 +529,7 @@ const AuditReports = () => {
                         {item.excess}
                       </td>
                       <td className="px-5 py-4">
-                        <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#1e5fa5]">
+                        <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#8f3908]">
                           {warehouseAccuracy}%
                         </span>
                       </td>
@@ -551,7 +551,7 @@ const AuditReports = () => {
       {/* Audit History */}
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-4">
-          <FileSpreadsheet size={19} className="text-[#1e5fa5]" />
+          <FileSpreadsheet size={19} className="text-[#8f3908]" />
           <div>
             <h2 className="font-bold text-slate-800">
               Audit Report History
@@ -581,7 +581,7 @@ const AuditReports = () => {
               {filteredAudits.length > 0 ? (
                 filteredAudits.map((audit) => (
                   <tr key={audit.id} className="hover:bg-slate-50">
-                    <td className="px-5 py-4 font-bold text-[#1e5fa5]">
+                    <td className="px-5 py-4 font-bold text-[#8f3908]">
                       {audit.id}
                     </td>
                     <td className="px-5 py-4 text-slate-600">
@@ -639,7 +639,7 @@ const AuditReports = () => {
       <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
         <CalendarDays
           size={19}
-          className="mt-0.5 shrink-0 text-[#1e5fa5]"
+          className="mt-0.5 shrink-0 text-[#8f3908]"
         />
         <div>
           <h3 className="text-sm font-bold text-slate-800">

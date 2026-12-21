@@ -20,7 +20,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
           </button>
           <button
             onClick={() => onSave && onSave(order)}
-            className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-2"
+            className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-2"
           >
             Save Product
           </button>
@@ -38,7 +38,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="text"
               defaultValue={order.supplier?.name || order.vendor || ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] bg-slate-50"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] bg-slate-50"
               placeholder="Select vendor name"
             />
           </div>
@@ -47,7 +47,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="text"
               defaultValue={order.poNumber || ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] bg-slate-50"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] bg-slate-50"
               placeholder="Auto generated"
             />
           </div>
@@ -56,7 +56,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="date"
               defaultValue={order.poDate ? new Date(order.poDate).toISOString().split("T")[0] : ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             />
           </div>
           <div>
@@ -64,7 +64,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="text"
               defaultValue={order.supplier?.contactPerson || ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] bg-slate-50"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] bg-slate-50"
               placeholder="Enter vendor contact person"
             />
           </div>
@@ -73,7 +73,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="text"
               defaultValue={order.supplier?.phone || ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] bg-slate-50"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] bg-slate-50"
               placeholder="Enter vendor contact person"
             />
           </div>
@@ -82,7 +82,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="date"
               defaultValue={order.expectedDelivery ? new Date(order.expectedDelivery).toISOString().split("T")[0] : ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             />
           </div>
           <div>
@@ -90,7 +90,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="email"
               defaultValue={order.supplier?.email || ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               placeholder="Email address"
             />
           </div>
@@ -99,7 +99,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="text"
               defaultValue={order.supplier?.company || ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] bg-slate-50"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] bg-slate-50"
               placeholder="Drop ship name"
             />
           </div>
@@ -107,7 +107,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <label className="text-[11px] text-slate-500 block mb-1">Payment Terms*</label>
             <select
               defaultValue={order.paymentTerms || "Net 30"}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             >
               <option>Select payment terms</option>
               <option value="Net 15">Net 15</option>
@@ -121,7 +121,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <label className="text-[11px] text-slate-500 block mb-1">Shipping Preference*</label>
             <select
               defaultValue={order.shippingPreference || "Standard"}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             >
               <option>Select Shipping Preference</option>
               <option value="Standard">Standard</option>
@@ -133,7 +133,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <label className="text-[11px] text-slate-500 block mb-1">Currency*</label>
             <select
               defaultValue="INR"
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             >
               <option value="INR">Indian Rupee (₹)</option>
               <option value="USD">USD ($)</option>
@@ -145,7 +145,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="text"
               defaultValue="INR"
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] bg-slate-50"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] bg-slate-50"
             />
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <label className="text-[11px] text-slate-500 block mb-1">Delivery Warehouse</label>
             <select
               defaultValue="Main Warehouse"
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             >
               <option>Main Warehouse</option>
               <option>Secondary Warehouse</option>
@@ -171,7 +171,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <label className="text-[11px] text-slate-500 block mb-1">Delivery Person* <span className="text-red-500">*</span></label>
             <select
               defaultValue=""
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             >
               <option value="">Select</option>
               <option>Admin User</option>
@@ -183,7 +183,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
             <input
               type="text"
               defaultValue={order.deliveryAddress?.phone || ""}
-              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+              className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               placeholder="Enter contact number"
             />
           </div>
@@ -193,7 +193,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
           <textarea
             defaultValue={order.deliveryAddress?.address || ""}
             rows={2}
-            className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+            className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
             placeholder="Enter full address"
           />
         </div>
@@ -205,7 +205,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
           <h3 className="text-[13px] font-bold text-slate-900">
             Items Details
           </h3>
-          <button className="px-3 py-1 rounded-lg bg-[#1e5fa5] text-white text-[11px] font-semibold hover:bg-[#0a57c4] transition-colors">
+          <button className="px-3 py-1 rounded-lg bg-[#8f3908] text-white text-[11px] font-semibold hover:bg-[#54200b] transition-colors">
             + Add Item
           </button>
         </div>
@@ -247,35 +247,35 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
                       <input
                         type="text"
                         defaultValue={item.product?.name || item.name || ""}
-                        className="w-full px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <input
                         type="text"
                         defaultValue={item.product?.sku || item.sku || ""}
-                        className="w-full px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <input
                         type="number"
                         defaultValue={item.quantity || 0}
-                        className="w-20 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] text-center"
+                        className="w-20 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] text-center"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <input
                         type="number"
                         defaultValue={item.unitPrice || 0}
-                        className="w-24 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] text-right"
+                        className="w-24 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] text-right"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <input
                         type="number"
                         defaultValue={item.tax || 0}
-                        className="w-20 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] text-right"
+                        className="w-20 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] text-right"
                       />
                     </td>
                     <td className="px-4 py-3 text-right text-[12px] font-semibold text-slate-900">
@@ -315,7 +315,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
               <textarea
                 defaultValue={order.notes || ""}
                 rows={3}
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                 placeholder="Enter notes..."
               />
             </div>
@@ -324,7 +324,7 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
               <textarea
                 defaultValue={order.termsAndConditions || ""}
                 rows={3}
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
                 placeholder="Enter Terms & Conditions..."
               />
             </div>
@@ -380,12 +380,12 @@ export default function EditPurchaseOrder({ order, onBack, onSave }) {
               <input
                 type="text"
                 defaultValue="0"
-                className="w-20 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] text-right"
+                className="w-20 px-2 py-1 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] text-right"
               />
             </div>
             <div className="border-t border-slate-200 pt-3 flex justify-between">
               <span className="text-[13px] font-bold text-slate-900">Grand Total (₹)</span>
-              <span className="text-[13px] font-bold text-[#1e5fa5]">
+              <span className="text-[13px] font-bold text-[#8f3908]">
                 ₹{(order.totalAmount || 0).toLocaleString("en-IN")}
               </span>
             </div>

@@ -9,8 +9,8 @@ import {
 } from 'lucide-react';
 import ProductMovementDetail from '../../components/product_management/ProductMovementDetail';
 import { API_URL } from "../../api/config";
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 const ITEMS_PER_PAGE = 10;
 
 const containerVariants = {
@@ -69,7 +69,7 @@ const Dropdown = ({ label, onChange, options }) => {
             <button
               key={opt}
               onClick={() => { onChange(opt); setOpen(false); }}
-              className="w-full text-left px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#0a57c4]/10 hover:text-[#1e5fa5] transition-colors"
+              className="w-full text-left px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#54200b]/10 hover:text-[#8f3908] transition-colors"
             >
               {opt}
             </button>
@@ -87,7 +87,7 @@ const Field = ({ label, children }) => (
   </div>
 );
 
-const inputCls = "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 transition-all";
+const inputCls = "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 transition-all";
 
 const movementTypeBadge = (type) => {
   const styles = {
@@ -268,7 +268,7 @@ useEffect(() => {
 
   if (loading) return (
     <div className="flex items-center justify-center h-full py-32">
-      <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#1e5fa5] border-t-transparent" />
+      <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8f3908] border-t-transparent" />
     </div>
   );
 
@@ -403,7 +403,7 @@ if (dateTo && movementDate > new Date(`${dateTo}T23:59:59.999`)) {
                   <td>${row.quantity}</td><td>₹${(row.tax || 0).toLocaleString()}</td><td>${row.balanceStock}</td><td>${row.user}</td>
                 </tr>`).join("");
               printWindow.document.write(`<html><head><title>Movement History Report</title>
-                <style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:12px}th{background:#1e5fa5;color:white}tr:nth-child(even){background:#f9f9f9}h1{color:#1e5fa5}</style></head>
+                <style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:12px}th{background:#8f3908;color:white}tr:nth-child(even){background:#f9f9f9}h1{color:#8f3908}</style></head>
                 <body><h1>Movement History Report</h1><p>Date: ${new Date().toLocaleDateString()}</p>
                 <table><thead><tr><th>#</th><th>Date & Time</th><th>Product Name</th><th>SKU/Code</th><th>Movement Type</th><th>Reference ID</th><th>Quantity</th><th>Tax (Rs)</th><th>Balance Stock</th><th>User</th></tr></thead>
                 <tbody>${rows}</tbody></table></body></html>`);
@@ -427,7 +427,7 @@ if (dateTo && movementDate > new Date(`${dateTo}T23:59:59.999`)) {
                 onClick={() => handleSubTabChange(sub.id)}
                 className={`flex-1 px-4 py-2 rounded-md text-[12px] font-semibold transition-all ${
                   activeSubTab === sub.id
-                    ? 'bg-[#1e5fa5]/10 text-[#1e5fa5] border border-[#1e5fa5]/20'
+                    ? 'bg-[#8f3908]/10 text-[#8f3908] border border-[#8f3908]/20'
                     : 'text-slate-500 hover:bg-slate-100 border border-transparent'
                 }`}
               >

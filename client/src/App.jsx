@@ -104,9 +104,9 @@ const Placeholder = ({ title, description, icon: Icon }) => (
         repeat: Infinity,
         ease: "easeInOut",
       }}
-      className="mb-6 flex h-28 w-28 items-center justify-center rounded-3xl border border-[#1e5fa5]/20 bg-gradient-to-br from-[#0a57c4]/10 to-[#1e5fa5]/20 shadow-lg"
+      className="mb-6 flex h-28 w-28 items-center justify-center rounded-3xl border border-[#8f3908]/20 bg-gradient-to-br from-[#54200b]/10 to-[#8f3908]/20 shadow-lg"
     >
-      <Icon size={52} className="text-[#1e5fa5]" />
+      <Icon size={52} className="text-[#8f3908]" />
     </motion.div>
 
     <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-slate-800">
@@ -133,7 +133,7 @@ const ProtectedRoute = ({ children }) => {
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#1e5fa5] border-t-transparent" />
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#8f3908] border-t-transparent" />
       </div>
     );
   }

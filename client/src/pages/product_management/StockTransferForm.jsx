@@ -3,13 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Save, Package, Calendar, MapPin, Truck, ArrowRight } from 'lucide-react';
 
-const ACCENT = "#1e5fa5";
-const ACCENT_2 = "#0a57c4";
+const ACCENT = "#8f3908";
+const ACCENT_2 = "#54200b";
 
 const Section = ({ title, icon: Icon, children }) => (
   <div className="bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_4px_rgba(10,37,64,0.04)] p-5">
     <h3 className="text-[15px] font-extrabold text-slate-900 tracking-tight mb-4 flex items-center gap-2">
-      <Icon size={16} className="text-[#1e5fa5]" /> {title}
+      <Icon size={16} className="text-[#8f3908]" /> {title}
     </h3>
     {children}
   </div>
@@ -24,7 +24,7 @@ const Field = ({ label, required, children }) => (
   </div>
 );
 
-const inputCls = "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-[12px] font-semibold text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5fa5]/30 focus:border-[#1e5fa5]/30 transition-all";
+const inputCls = "w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-[12px] font-semibold text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8f3908]/30 focus:border-[#8f3908]/30 transition-all";
 
 const warehouses = ['Main Warehouse', 'Chennai-WH', 'Mumbai-WH', 'Pune-WH'];
 
@@ -134,8 +134,8 @@ export default function StockTransferForm() {
               </select>
             </Field>
             <div className="flex items-center justify-center pt-6">
-              <div className="w-10 h-10 rounded-full bg-[#1e5fa5]/10 flex items-center justify-center">
-                <ArrowRight size={18} className="text-[#1e5fa5]" />
+              <div className="w-10 h-10 rounded-full bg-[#8f3908]/10 flex items-center justify-center">
+                <ArrowRight size={18} className="text-[#8f3908]" />
               </div>
             </div>
             <Field label="To Warehouse" required>

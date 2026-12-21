@@ -117,7 +117,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="px-4 py-2 rounded-lg bg-[#1e5fa5] text-white text-[12px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-2 disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-[#8f3908] text-white text-[12px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-2 disabled:opacity-50"
           >
             <Save size={14} />
             {loading ? "Saving..." : "Save Changes"}
@@ -142,7 +142,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Enter vendor name"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -155,7 +155,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.vendorCode}
                 onChange={handleChange}
                 placeholder="Auto generate"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5] bg-slate-50"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908] bg-slate-50"
               />
             </div>
             <div>
@@ -166,7 +166,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 name="status"
                 value={form.status}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               >
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
@@ -182,7 +182,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.contactPerson}
                 onChange={handleChange}
                 placeholder="Enter contact person name"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -195,7 +195,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.vendorEmail}
                 onChange={handleChange}
                 placeholder="Enter email address"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -208,7 +208,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.vendorPhone}
                 onChange={handleChange}
                 placeholder="Enter phone number"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -221,7 +221,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.gstin}
                 onChange={handleChange}
                 placeholder="Enter GSTIN"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
           </div>
@@ -243,7 +243,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.addressLine1}
                 onChange={handleChange}
                 placeholder="Main Warehouse"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -256,7 +256,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.addressLine2}
                 onChange={handleChange}
                 placeholder="Main Warehouse"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -269,7 +269,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.landmark}
                 onChange={handleChange}
                 placeholder="Enter land mark"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -282,7 +282,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.city}
                 onChange={handleChange}
                 placeholder="Enter city"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -293,7 +293,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 name="state"
                 value={form.state}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               >
                 <option value="">Select State</option>
                 <option value="Andhra Pradesh">Andhra Pradesh</option>
@@ -328,7 +328,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.pinCode}
                 onChange={handleChange}
                 placeholder="Enter PIN Code"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
           </div>
@@ -348,7 +348,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 name="paymentTerms"
                 value={form.paymentTerms}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               >
                 <option value="">Select payment terms</option>
                 <option value="Net 15">Net 15</option>
@@ -366,7 +366,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 name="paymentMode"
                 value={form.paymentMode}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               >
                 <option value="">Select payment mode</option>
                 <option value="Cash">Cash</option>
@@ -383,7 +383,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 name="currency"
                 value={form.currency}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               >
                 <option value="INR - Indian Rupee">INR - Indian Rupee</option>
                 <option value="USD - US Dollar">USD - US Dollar</option>
@@ -400,7 +400,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.creditLimit}
                 onChange={handleChange}
                 placeholder="Enter credit limit"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -413,7 +413,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.creditDays}
                 onChange={handleChange}
                 placeholder="Enter credit days"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
             <div>
@@ -426,7 +426,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                 value={form.exchangeRate}
                 onChange={handleChange}
                 placeholder="1.00"
-                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#1e5fa5]"
+                className="w-full px-3 py-2 text-[12px] border border-slate-200 rounded-lg focus:outline-none focus:border-[#8f3908]"
               />
             </div>
           </div>
@@ -441,7 +441,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
             <button
               type="button"
               onClick={addBankRow}
-              className="px-3 py-1.5 rounded-lg bg-[#1e5fa5] text-white text-[11px] font-semibold hover:bg-[#0a57c4] transition-colors flex items-center gap-1"
+              className="px-3 py-1.5 rounded-lg bg-[#8f3908] text-white text-[11px] font-semibold hover:bg-[#54200b] transition-colors flex items-center gap-1"
             >
               <Plus size={12} />
               Add bank account
@@ -484,7 +484,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                         value={bank.bankName}
                         onChange={(e) => handleBankChange(idx, "bankName", e.target.value)}
                         placeholder="HDFC Bank Ltd"
-                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#8f3908]"
                       />
                     </td>
                     <td className="px-3 py-2">
@@ -493,7 +493,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                         value={bank.accountHolderName}
                         onChange={(e) => handleBankChange(idx, "accountHolderName", e.target.value)}
                         placeholder="Get name per ANI"
-                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#8f3908]"
                       />
                     </td>
                     <td className="px-3 py-2">
@@ -502,7 +502,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                         value={bank.accountNumber}
                         onChange={(e) => handleBankChange(idx, "accountNumber", e.target.value)}
                         placeholder="50100000000000"
-                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#8f3908]"
                       />
                     </td>
                     <td className="px-3 py-2">
@@ -511,7 +511,7 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                         value={bank.ifscCode}
                         onChange={(e) => handleBankChange(idx, "ifscCode", e.target.value)}
                         placeholder="HDFC0001454"
-                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#8f3908]"
                       />
                     </td>
                     <td className="px-3 py-2">
@@ -520,14 +520,14 @@ export default function EditVendor({ vendor, onBack, onSave }) {
                         value={bank.branch}
                         onChange={(e) => handleBankChange(idx, "branch", e.target.value)}
                         placeholder="Chennai - Anna Salai"
-                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#8f3908]"
                       />
                     </td>
                     <td className="px-3 py-2">
                       <select
                         value={bank.accountType}
                         onChange={(e) => handleBankChange(idx, "accountType", e.target.value)}
-                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#1e5fa5]"
+                        className="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded focus:outline-none focus:border-[#8f3908]"
                       >
                         <option value="Current Account">Current Account</option>
                         <option value="Savings Account">Savings Account</option>

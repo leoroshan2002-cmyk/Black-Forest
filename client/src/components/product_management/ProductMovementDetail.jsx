@@ -17,7 +17,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-const ACCENT = "#1e5fa5";
+const ACCENT = "#8f3908";
 
 const itemVariants = {
   hidden: { y: 15, opacity: 0 },
@@ -28,7 +28,7 @@ const Section = ({ title, icon: Icon, headerAction, children }) => (
   <div className="bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_4px_rgba(10,37,64,0.04)] p-5">
     <div className="flex items-center justify-between mb-4">
       <h3 className="text-[15px] font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-        <Icon size={16} className="text-[#1e5fa5]" /> {title}
+        <Icon size={16} className="text-[#8f3908]" /> {title}
       </h3>
       {headerAction}
     </div>
@@ -269,7 +269,7 @@ export default function ProductMovementDetail({ movement, onBack }) {
             <span className="text-[14px] font-bold text-slate-700">
               Net Amount(Rs)
             </span>
-            <span className="text-[16px] font-extrabold text-[#1e5fa5]">
+            <span className="text-[16px] font-extrabold text-[#8f3908]">
               {m.netAmount
                 ? `₹ ${m.netAmount.toLocaleString()}.00`
                 : "₹ 6,00,000.00"}
